@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>软江图灵 · AI 边缘智算基础设施平台</title>
+  <link rel="icon" type="image/png" href="./assets/logo-sm.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Mesh & Precision Grid -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-gold"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- ==================== TOP FLOATING GLASS NAVBAR ==================== -->
+  <header class="top-navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button class="brand-btn" data-nav="home">
+          <div class="brand-emblem-wrap">
+            <img src="./assets/logo-sm.png" alt="软江图灵" class="brand-emblem" />
+          </div>
+          <div class="brand-meta">
+            <span class="brand-cn">软江图灵</span>
+            <span class="brand-en">RUANJIANG TURING · AI CLOUD</span>
+          </div>
+        </button>
+
+        <div class="sla-pill" title="全网边缘智算网络运行状态">
+          <span class="pulse-dot"></span>
+          <span>全网智算在线</span>
+          <strong class="mono" id="navSlaVal">99.98%</strong>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-link active" data-nav="home">智算总览</button>
+        <button class="nav-link" data-nav="devices">算力设备</button>
+        <button class="nav-link" data-nav="earnings">收益中心</button>
+        <button class="nav-link" data-nav="mall">算力商城</button>
+        <button class="nav-link" data-nav="ranking">活跃榜单</button>
+        <button class="nav-link" data-nav="mine">个人中心</button>
+      </nav>
+
+      <div class="nav-right">
+        <div class="nav-search">
+          <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input type="text" id="globalSearchInput" placeholder="搜索节点 / 设备型号..." />
+          <kbd>↵</kbd>
+        </div>
+        <button class="btn-gold-sm" id="navBindBtn">
+          <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+          </svg>
+          <span>绑定节点</span>
+        </button>
+        <a class="btn-ghost-sm" href="./mp-ai.html" title="切换到 AI 旗舰小程序版">AI 小程序版</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE CONTAINER ==================== -->
+  <main class="app-container">
+
+    <!-- ==================== VIEW 1: 智算总览 (HOME) ==================== -->
+    <section class="view-section active" id="view-home">
+      <!-- HERO COMMAND STAGE -->
+      <div class="hero-stage">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-tag">TURING ENGINE v4.2</span>
+            <span>分布式边缘 AI 推理与带宽实时调度网络</span>
+          </div>
+
+          <h1 class="hero-title">
+            让每一份边缘算力<br />
+            成为持续增长的<span class="gold-gradient-text">数字资产</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            依托软江图灵自研神经调度矩阵，毫秒级编排全球异构 GPU 与边缘节点，实时监测算力负载、带宽吞吐与积分产出，让收益看得见、可追踪、随时兑现。
+          </p>
+
+          <!-- User Command Panel (Upgraded from Reference Greeting Card) -->
+          <div class="glass-panel user-command-panel">
+            <div class="ucp-top">
+              <div class="ucp-identity">
+                <img src="./assets/logo-sm.png" alt="用户头像" class="ucp-avatar" />
+                <div>
+                  <div class="ucp-greeting">下午好，用户0780 <span class="pro-badge">Pro 智算合伙人</span></div>
+                  <div class="ucp-uid mono">UID: C00000193 · 软江图灵线路1 已接入</div>
+                </div>
+              </div>
+              <button class="mode-toggle-btn" id="demoStateToggle" title="切换实时数据与初始零台空态">
+                <span class="dot-cyan"></span>
+                <span id="demoStateLabel">实时数据模式</span>
+              </button>
+            </div>
+
+            <div class="ucp-metrics">
+              <div class="ucp-yield-box">
+                <div class="ucp-label">累计总积分（1 积分 = ¥1.00）</div>
+                <div class="ucp-big-row">
+                  <span class="ucp-yen">¥</span>
+                  <span class="ucp-big mono" id="heroTotalPoints">12,846.50</span>
+                  <span class="delta-pill up mono" id="heroYieldDelta">+¥428.60 今日</span>
+                </div>
+                <div class="ucp-sub mono">
+                  实时产出速率：<b id="heroYieldSpeed">+¥0.0052/s</b> · 最近同步：<span id="heroSyncTime">刚刚</span>
+                </div>
+              </div>
+
+              <div class="ucp-mini-grid">
+                <div class="ucp-mini-item" data-nav="devices">
+                  <span class="mini-label">在线节点</span>
+                  <span class="mini-val mono"><b id="heroOnlineNodes">3</b> / <span id="heroTotalNodes">3</span> 台</span>
+                </div>
+                <div class="ucp-mini-item" data-nav="devices">
+                  <span class="mini-label">实时算力</span>
+                  <span class="mini-val mono cyan" id="heroUserTflops">412.8 TFLOPS</span>
+                </div>
+                <div class="ucp-mini-item" data-nav="devices">
+                  <span class="mini-label">上行带宽</span>
+                  <span class="mini-val mono gold" id="heroUserBw">1.86 Gbps</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="ucp-actions">
+              <button class="btn-gold" id="heroBindBtn">
+                <svg class="icon-15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+                  <line x1="4" y1="12" x2="20" y2="12"/>
+                </svg>
+                扫码录入节点
+              </button>
+              <button class="btn-glass" data-nav="earnings">积分兑换</button>
+              <button class="btn-glass" id="heroInviteBtn">邀请有礼 · 分享海报</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: 3D LIVE AI NEURAL GLOBE & TELEMETRY HUD -->
+        <div class="hero-visual glass-panel">
+          <div class="visual-hud-top">
+            <div class="hud-chip">
+              <span class="pulse-dot cyan"></span>
+              <span>LIVE NEURAL TOPOLOGY</span>
+            </div>
+            <div class="hud-chip mono" id="hudClock">--:--:-- CST</div>
+          </div>
+
+          <div class="globe-canvas-wrap">
+            <canvas id="neuralGlobeCanvas" width="560" height="460"></canvas>
+            <!-- Floating Telemetry HUD Overlays -->
+            <div class="float-hud hud-tl">
+              <span class="fh-label">全网实时算力</span>
+              <span class="fh-val mono gold" id="hudGlobalPflops">184.62 PFLOPS</span>
+            </div>
+            <div class="float-hud hud-tr">
+              <span class="fh-label">Token 推理吞吐</span>
+              <span class="fh-val mono cyan" id="hudTokensSec">24,890 tok/s</span>
+            </div>
+            <div class="float-hud hud-bl">
+              <span class="fh-label">边缘平均延迟</span>
+              <span class="fh-val mono green" id="hudLatency">11.4 ms</span>
+            </div>
+            <div class="float-hud hud-br">
+              <span class="fh-label">全网在线节点</span>
+              <span class="fh-val mono" id="hudGlobalNodes">12,847 台</span>
+            </div>
+          </div>
+
+          <div class="visual-hud-bottom">
+            <div class="region-tag"><i></i>华东智算中心 · 92%</div>
+            <div class="region-tag"><i></i>深圳前海节点 · 88%</div>
+            <div class="region-tag"><i></i>杭州未来科技城 · 95%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE TELEMETRY KPI MATRIX (4 CARDS WITH LIVE SPARKLINES) -->
+      <div class="kpi-grid">
+        <div class="glass-panel kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-title">全网 FP16 智算峰值</span>
+            <span class="delta-pill up mono">+3.8%</span>
+          </div>
+          <div class="kpi-value mono" id="kpiPflops">184.62 <small>PFLOPS</small></div>
+          <canvas class="sparkline-canvas" id="spark1" width="240" height="46"></canvas>
+          <div class="kpi-foot mono"><span>GPU 集群利用率</span><b id="kpiGpuUtil">87.4%</b></div>
+        </div>
+
+        <div class="glass-panel kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-title">实时边缘带宽吞吐</span>
+            <span class="delta-pill cyan mono">LIVE</span>
+          </div>
+          <div class="kpi-value mono" id="kpiBandwidth">42.85 <small>Tbps</small></div>
+          <canvas class="sparkline-canvas" id="spark2" width="240" height="46"></canvas>
+          <div class="kpi-foot mono"><span>缓存命中率</span><b id="kpiCacheHit">96.2%</b></div>
+        </div>
+
+        <div class="glass-panel kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-title">AI 大模型日调度调用</span>
+            <span class="delta-pill up mono">+18.6%</span>
+          </div>
+          <div class="kpi-value mono" id="kpiCalls">1.94 <small>亿次</small></div>
+          <canvas class="sparkline-canvas" id="spark3" width="240" height="46"></canvas>
+          <div class="kpi-foot mono"><span>P99 首字延迟</span><b id="kpiP99">42 ms</b></div>
+        </div>
+
+        <div class="glass-panel kpi-card">
+          <div class="kpi-head">
+            <span class="kpi-title">近 24H 全网节点结算</span>
+            <span class="delta-pill gold mono">自动结算</span>
+          </div>
+          <div class="kpi-value mono gold" id="kpiPayout">¥1,286,420</div>
+          <canvas class="sparkline-canvas" id="spark4" width="240" height="46"></canvas>
+          <div class="kpi-foot mono"><span>平均单节点日产</span><b>¥100.13</b></div>
+        </div>
+      </div>
+
+      <!-- BENTO ROW: LIVE INTERACTIVE CHART + LIVE AI TASK STREAM -->
+      <div class="bento-telemetry">
+        <div class="glass-panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">算力产出与负载实时曲线</h2>
+              <p class="panel-sub">实时采集边缘节点 GPU 利用率、上行带宽与积分产出，支持悬停查看精确参数</p>
+            </div>
+            <div class="chart-controls">
+              <div class="seg-group" id="chartMetricGroup">
+                <button class="seg-btn active" data-metric="yield">收益产出 (¥)</button>
+                <button class="seg-btn" data-metric="tflops">GPU 算力</button>
+                <button class="seg-btn" data-metric="bandwidth">上行带宽</button>
+              </div>
+              <div class="seg-group" id="chartRangeGroup">
+                <button class="seg-btn active" data-range="1H">实时 1H</button>
+                <button class="seg-btn" data-range="24H">24H</button>
+                <button class="seg-btn" data-range="7D">7D</button>
+              </div>
+            </div>
+          </div>
+          <div class="main-chart-wrap">
+            <canvas id="mainTelemetryChart" width="760" height="270"></canvas>
+            <div class="chart-tooltip" id="chartTooltip"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel stream-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">AI 智算调度实时流</h2>
+              <p class="panel-sub">毫秒级任务分发与收益入账日志</p>
+            </div>
+            <span class="live-badge"><i class="pulse-dot"></i> STREAMING</span>
+          </div>
+          <div class="task-stream-list" id="taskStreamList"></div>
+        </div>
+      </div>
+
+      <!-- STAR HARDWARE SHOWCASE -->
+      <div class="section-bar">
+        <div>
+          <h2 class="section-title">明星算力设备</h2>
+          <p class="section-desc">软江图灵认证企业级智算硬件 · 开箱即接软江图灵线路</p>
+        </div>
+        <button class="section-more" data-nav="mall">进入算力商城 →</button>
+      </div>
+      <div class="hardware-grid" id="homeHardwareGrid"></div>
+
+      <!-- LEADERBOARD & INSIGHTS 2-COL -->
+      <div class="bento-bottom">
+        <div class="glass-panel rank-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">活跃收益排行榜</h2>
+              <p class="panel-sub">真实节点算力产出实时排行</p>
+            </div>
+            <div class="rank-header-actions">
+              <div class="seg-group" id="homeRankSwitch">
+                <button class="seg-btn active" data-rtype="user">用户收益榜</button>
+                <button class="seg-btn" data-rtype="device">设备收益榜</button>
+              </div>
+              <button class="section-more" data-nav="ranking">完整榜单 →</button>
+            </div>
+          </div>
+          <div class="rank-table" id="homeRankTable"></div>
+        </div>
+
+        <div class="glass-panel news-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">行业资讯与平台公告</h2>
+              <p class="panel-sub">AI 算力动态与软江图灵版本升级</p>
+            </div>
+          </div>
+          <div class="news-list">
+            <article class="news-item">
+              <span class="news-tag gold">平台公告</span>
+              <h3>软江图灵调度引擎 v4.2 上线：FP16 边缘推理吞吐提升 34%</h3>
+              <p>全新自适应路由算法已全量覆盖「软江图灵线路1」，高峰期节点收益率进一步增强。</p>
+              <span class="news-date mono">2026-12-02 · 16:30</span>
+            </article>
+            <article class="news-item">
+              <span class="news-tag cyan">算力洞察</span>
+              <h3>边缘智算与共享带宽协同：大模型 Token 分发进入毫秒级时代</h3>
+              <p>分布式边缘算力成为本地化低延迟 AI 推理的核心基础设施，闲置节点加速价值释放。</p>
+              <span class="news-date mono">2026-11-28 · 10:15</span>
+            </article>
+            <article class="news-item">
+              <span class="news-tag green">合规指南</span>
+              <h3>软江图灵节点上机与安全接入规范（jarvisbind CLI 快速手册）</h3>
+              <p>支持显示器直连扫码或 SSH 远程执行二维码绑定，3 分钟完成边缘节点集群上线。</p>
+              <span class="news-date mono">2026-11-20 · 09:00</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 算力设备 (DEVICES) ==================== -->
+    <section class="view-section" id="view-devices">
+      <div class="page-top-banner glass-panel">
+        <div>
+          <span class="eyebrow-tag">EDGE NODE CLUSTER</span>
+          <h1 class="page-h1">我的算力设备监控台</h1>
+          <p class="page-p">实时遥测每台节点的 GPU 负载、显存占用、核心温度、上下行带宽与当日收益</p>
+        </div>
+        <button class="btn-gold" id="devicesBindBtn">+ 录入自有节点ID</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="glass-panel kpi-mini">
+          <span class="kpi-title">设备总数 / 运行中</span>
+          <div class="kpi-value mono"><span id="devTotalCount">3</span> <small>/ <b class="green" id="devRunCount">3</b> 在线</small></div>
+          <div class="kpi-foot mono"><span>平台购买 <b id="devPlatformCount">2</b> 台</span><span>自有部署 <b id="devOwnCount">1</b> 台</span></div>
+        </div>
+        <div class="glass-panel kpi-mini">
+          <span class="kpi-title">集群总实时算力</span>
+          <div class="kpi-value mono cyan" id="devTotalTflops">412.8 <small>TFLOPS</small></div>
+          <div class="kpi-foot mono"><span>平均 GPU 负载</span><b id="devAvgGpu">86.4%</b></div>
+        </div>
+        <div class="glass-panel kpi-mini">
+          <span class="kpi-title">实时汇聚带宽</span>
+          <div class="kpi-value mono gold" id="devTotalBw">1.86 <small>Gbps</small></div>
+          <div class="kpi-foot mono"><span>平均网络延迟</span><b>9.8 ms</b></div>
+        </div>
+        <div class="glass-panel kpi-mini">
+          <span class="kpi-title">设备今日累计产出</span>
+          <div class="kpi-value mono green" id="devTodayYield">¥428.60</div>
+          <div class="kpi-foot mono"><span>健康状态</span><b class="green">全部优良</b></div>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="seg-group" id="deviceFilterGroup">
+          <button class="seg-btn active" data-filter="all">全部设备</button>
+          <button class="seg-btn" data-filter="platform">平台购买</button>
+          <button class="seg-btn" data-filter="own">自有设备</button>
+        </div>
+        <div class="toolbar-hint mono">遥测采样周期：1.5s 自动刷新</div>
+      </div>
+
+      <div class="device-monitor-grid" id="deviceMonitorGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: 收益中心 (EARNINGS) ==================== -->
+    <section class="view-section" id="view-earnings">
+      <div class="page-top-banner glass-panel">
+        <div>
+          <span class="eyebrow-tag">YIELD & SETTLEMENT</span>
+          <h1 class="page-h1">收益中心与积分兑换</h1>
+          <p class="page-p">1 积分 = ¥1.00 · 实时结算节点产出，支持个人与公户收款账户一键兑换</p>
+        </div>
+        <button class="btn-glass" id="gotoPayoutFromEarn">配置收款账户</button>
+      </div>
+
+      <div class="earnings-layout">
+        <!-- Left: Wallet + Status + Ledger -->
+        <div class="earnings-left">
+          <div class="glass-panel wallet-gold-card">
+            <div class="wallet-top">
+              <div>
+                <div class="wallet-label">可用兑换积分余额</div>
+                <div class="wallet-amount mono"><span>¥</span><b id="earnAvailAmount">12,746.50</b></div>
+                <div class="wallet-meta mono">1 积分 = ¥1.00 · 最低兑换 ¥100 · 服务费 0.5%</div>
+              </div>
+              <img src="./assets/logo.png" alt="" class="wallet-logo-wm" />
+            </div>
+
+            <div class="wallet-4grid">
+              <div class="w4-cell">
+                <span class="w4-label">设备产出积分</span>
+                <b class="mono green" id="earnDevicePts">¥12,746.50</b>
+                <small>累计 · 可兑换</small>
+              </div>
+              <div class="w4-cell">
+                <span class="w4-label">活动赠送积分</span>
+                <b class="mono gold">¥100.00</b>
+                <small>累计 · 不可兑换</small>
+              </div>
+              <div class="w4-cell">
+                <span class="w4-label">待释放积分</span>
+                <b class="mono cyan" id="earnPendingPts">¥0.00</b>
+                <small>兑换审核中</small>
+              </div>
+              <div class="w4-cell">
+                <span class="w4-label">已兑换积分</span>
+                <b class="mono" id="earnRedeemedPts">¥24,600.00</b>
+                <small>累计 · 已发放</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel ledger-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">积分收益明细</h2>
+                <p class="panel-sub">更新于 <span class="mono" id="ledgerUpdateTime">2026-12-02 18:25</span></p>
+              </div>
+            </div>
+            <div class="ledger-list" id="ledgerList"></div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Redemption Panel -->
+        <div class="glass-panel redeem-panel">
+          <h2 class="panel-title">积分兑换申请</h2>
+          <p class="panel-sub" style="margin-bottom: 16px;">实时计算服务费与预计到账金额</p>
+
+          <label class="field-label">兑换金额（¥）</label>
+          <div class="redeem-input-box">
+            <span class="mono gold">¥</span>
+            <input type="number" id="redeemInput" placeholder="请输入兑换金额，最低 100" min="0" />
+            <button class="chip-inline" id="redeemFillAll">全部</button>
+          </div>
+
+          <div class="quick-chip-row">
+            <button class="chip-btn" data-amt="1000">¥1,000</button>
+            <button class="chip-btn" data-amt="5000">¥5,000</button>
+            <button class="chip-btn" data-amt="10000">¥10,000</button>
+          </div>
+
+          <label class="field-label" style="margin-top: 18px;">收款账户类型</label>
+          <select class="dark-select" id="redeemAccSelect">
+            <option value="personal">个人收款账户</option>
+            <option value="corporate">公户收款账户</option>
+          </select>
+
+          <button class="bind-hint-box" id="redeemBindHint">
+            尚未绑定个人收款账户，点击前往设置 →
+          </button>
+
+          <div class="calc-box mono">
+            <div><span>兑换金额</span><b id="cGross">¥0.00</b></div>
+            <div><span>平台服务费 (0.5%)</span><b id="cFee">-¥0.00</b></div>
+            <div class="calc-sep"></div>
+            <div><span>实际发放金额</span><b class="green" id="cNet">¥0.00</b></div>
+          </div>
+
+          <button class="btn-gold full-width" id="submitRedeemBtn">确认提交兑换</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: 算力商城 (MALL) ==================== -->
+    <section class="view-section" id="view-mall">
+      <div class="page-top-banner glass-panel mall-hero">
+        <div>
+          <div class="mall-brand-pill">
+            <img src="./assets/logo-sm.png" alt="软江图灵" />
+            <span>软江图灵官方自营 · 智算硬件直供</span>
+          </div>
+          <h1 class="page-h1">企业级边缘 AI 算力节点商城</h1>
+          <p class="page-p">预装软江图灵调度固件 · 7×24H 自动化运维 · 高能效比稳定产出</p>
+        </div>
+
+        <!-- Interactive ROI Calculator -->
+        <div class="roi-calc-box">
+          <div class="roi-title">AI 算力收益模拟器</div>
+          <div class="roi-row">
+            <span>部署台数：<b class="mono gold" id="roiQtyVal">3 台</b></span>
+            <input type="range" id="roiQtyRange" min="1" max="20" value="3" />
+          </div>
+          <div class="roi-stats mono">
+            <div><small>预估月产出</small><b class="green" id="roiMonthVal">¥11,880</b></div>
+            <div><small>聚合算力</small><b class="cyan" id="roiTflopsVal">420 TFLOPS</b></div>
+            <div><small>预估回本</small><b class="gold" id="roiMonthsVal">2.5 个月</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="seg-group" id="mallCatGroup">
+          <button class="seg-btn active" data-cat="all">全部机型</button>
+          <button class="seg-btn" data-cat="server">机架智算服务器</button>
+          <button class="seg-btn" data-cat="cloud">边缘云主机</button>
+          <button class="seg-btn" data-cat="gpu">GPU 推理节点</button>
+        </div>
+      </div>
+
+      <div class="hardware-grid mall-full-grid" id="mallHardwareGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: 活跃榜单 (RANKING) ==================== -->
+    <section class="view-section" id="view-ranking">
+      <div class="page-top-banner glass-panel">
+        <div>
+          <span class="eyebrow-tag">LIVE LEADERBOARD</span>
+          <h1 class="page-h1">全网活跃算力与收益榜单</h1>
+          <p class="page-p">公开透明的全网算力贡献排行，按周期实时统计节点与用户收益</p>
+        </div>
+        <div class="rank-controls-wrap">
+          <div class="seg-group" id="fullRankType">
+            <button class="seg-btn active" data-rtype="user">用户收益榜</button>
+            <button class="seg-btn" data-rtype="device">设备收益榜</button>
+          </div>
+          <div class="seg-group" id="fullRankPeriod">
+            <button class="seg-btn active" data-period="all">总榜</button>
+            <button class="seg-btn" data-period="month">月榜</button>
+            <button class="seg-btn" data-period="week">周榜</button>
+            <button class="seg-btn" data-period="day">日榜</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="podium-grid" id="podiumGrid"></div>
+
+      <div class="glass-panel full-rank-card">
+        <div class="rank-table" id="fullRankTable"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: 个人中心 (MINE) ==================== -->
+    <section class="view-section" id="view-mine">
+      <div class="mine-hero glass-panel">
+        <img src="./assets/logo.png" alt="" class="mine-watermark" aria-hidden="true" />
+        <div class="mine-hero-left">
+          <div class="mine-avatar-frame">
+            <img src="./assets/logo-sm.png" alt="软江图灵头像" />
+          </div>
+          <div>
+            <div class="mine-name">用户0780 <span class="pro-badge">软江图灵认证节点</span></div>
+            <div class="mine-id mono">用户 ID: C00000193 · 推荐码: 100128</div>
+            <div class="mine-tags">
+              <span>已接入线路：软江图灵线路1</span>
+              <span>版本：V1.0.0</span>
+            </div>
+          </div>
+        </div>
+        <div class="mine-hero-stats mono">
+          <div><b id="mineStatDevices">3</b><span>在线设备</span></div>
+          <div><b class="gold" id="mineStatPoints">12,846.50</b><span>累计积分</span></div>
+          <div><b class="cyan">99.98%</b><span>节点健康度</span></div>
+        </div>
+      </div>
+
+      <div class="mine-workspace">
+        <aside class="glass-panel mine-sidebar" id="mineSubNav">
+          <button class="mine-tab active" data-sub="invite">推荐有礼 & 分享海报</button>
+          <button class="mine-tab" data-sub="payout">收款账户管理</button>
+          <button class="mine-tab" data-sub="messages">消息中心</button>
+          <button class="mine-tab" data-sub="settings">系统设置</button>
+          <button class="mine-tab" data-sub="privacy">用户协议及隐私政策</button>
+        </aside>
+
+        <div class="glass-panel mine-content">
+          <!-- Sub 1: Invite & Poster -->
+          <div class="mine-pane active" id="pane-invite">
+            <div class="invite-grid">
+              <div>
+                <h2 class="panel-title">推荐有礼 · 算力合伙人计划</h2>
+                <p class="panel-sub" style="margin-bottom: 18px;">邀请好友接入软江图灵边缘算力网络，享长期算力收益分成</p>
+
+                <div class="invite-info-card">
+                  <div class="ii-row">
+                    <div>
+                      <span class="ii-label">我的专属推荐码</span>
+                      <div class="ii-code mono gold">100128</div>
+                    </div>
+                    <button class="btn-gold-sm" data-copy="100128">复制推荐码</button>
+                  </div>
+                  <div class="ii-sep"></div>
+                  <div class="ii-row">
+                    <div style="min-width:0;flex:1;">
+                      <span class="ii-label">专属推广链接</span>
+                      <div class="ii-url mono">https://cdn-h5.ruanjiangtuling.cloud/#/pages/login/index?code=100128</div>
+                    </div>
+                    <button class="btn-glass-sm" data-copy="https://cdn-h5.ruanjiangtuling.cloud/#/pages/login/index?code=100128">复制链接</button>
+                  </div>
+                </div>
+
+                <div class="invite-records-box">
+                  <h3>推荐记录</h3>
+                  <div class="empty-subtle">暂无推荐记录 · 分享右侧海报邀请首位算力伙伴</div>
+                </div>
+              </div>
+
+              <div class="poster-preview-col">
+                <div class="poster-frame">
+                  <canvas id="aiPosterCanvas" width="750" height="1160"></canvas>
+                </div>
+                <button class="btn-gold full-width" id="downloadPosterBtn">下载高清分享海报（PNG）</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sub 2: Payout Accounts -->
+          <div class="mine-pane" id="pane-payout">
+            <h2 class="panel-title">收款账户设置</h2>
+            <p class="panel-sub" style="margin-bottom: 18px;">用于积分兑换后的资金结算发放，支持个人银行卡与企业公户</p>
+
+            <div class="payout-two-col">
+              <div class="form-card-dark">
+                <h3 class="gold-bar-title">个人收款账户</h3>
+                <label class="field-label"><i>*</i> 开户行</label>
+                <input class="dark-input" id="inPBank" placeholder="如：招商银行深圳科技园支行" />
+                <label class="field-label"><i>*</i> 收款账户号</label>
+                <input class="dark-input" id="inPAcc" placeholder="请输入收款账户号" />
+                <label class="field-label"><i>*</i> 持卡人姓名</label>
+                <input class="dark-input" id="inPName" placeholder="如：张三" />
+              </div>
+
+              <div class="form-card-dark">
+                <h3 class="gold-bar-title">公户收款账户</h3>
+                <label class="field-label"><i>*</i> 开户行</label>
+                <input class="dark-input" id="inCBank" placeholder="如：中国工商银行深圳南山支行" />
+                <label class="field-label"><i>*</i> 收款账户号</label>
+                <input class="dark-input" id="inCAcc" placeholder="请输入收款账户号" />
+                <label class="field-label"><i>*</i> 公司名称</label>
+                <input class="dark-input" id="inCComp" placeholder="如：深圳某某科技有限公司" />
+              </div>
+            </div>
+            <button class="btn-gold" id="savePayoutFormBtn" style="margin-top: 18px; padding: 0 36px;">保存收款账户</button>
+          </div>
+
+          <!-- Sub 3: Messages -->
+          <div class="mine-pane" id="pane-messages">
+            <div class="panel-header">
+              <h2 class="panel-title">消息中心</h2>
+              <div class="seg-group" id="msgFilterGroup">
+                <button class="seg-btn active" data-mcat="all">全部</button>
+                <button class="seg-btn" data-mcat="sys">系统通知</button>
+                <button class="seg-btn" data-mcat="earn">收益通知</button>
+                <button class="seg-btn" data-mcat="dev">设备通知</button>
+                <button class="seg-btn" data-mcat="act">活动通知</button>
+              </div>
+            </div>
+            <div class="msg-list" id="msgList"></div>
+          </div>
+
+          <!-- Sub 4: Settings -->
+          <div class="mine-pane" id="pane-settings">
+            <h2 class="panel-title" style="margin-bottom: 16px;">系统设置</h2>
+            <div class="settings-stack">
+              <button class="set-row-dark" id="btnSecurity">
+                <span>账号与安全</span>
+                <span class="muted">微信授权已保护 ›</span>
+              </button>
+              <button class="set-row-dark" id="btnClearCache">
+                <span>清除本地缓存</span>
+                <span class="mono muted" id="setCacheVal">1.2 MB ›</span>
+              </button>
+              <div class="set-row-dark">
+                <span>当前系统版本</span>
+                <span class="mono muted">软江图灵 V1.0.0 · Turing Engine v4.2</span>
+              </div>
+              <button class="set-row-dark danger" id="btnLogout">
+                <span>退出当前登录账号</span>
+                <span>›</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub 5: Privacy Policy -->
+          <div class="mine-pane" id="pane-privacy">
+            <article class="privacy-dark-doc">
+              <h2>【软江图灵】用户协议及隐私政策</h2>
+              <p class="doc-meta">运营主体：【软江图灵科技有限公司】 · 更新日期：2026年11月15日</p>
+              <p>【特别提示】请您在使用软江图灵平台及小程序服务之前，仔细阅读并充分理解本协议及隐私政策的全部内容。一旦您点击同意、注册、登录或实际使用本平台，即视为您已阅读并同意接受本协议全部约定。</p>
+              <h3>第一部分 用户协议</h3>
+              <p>1.1 本协议由您与【软江图灵科技有限公司】就您使用【软江图灵】算力节点管理、收益结算、设备商城及相关服务所订立。</p>
+              <p>2.1 本平台指由【软江图灵科技有限公司】开发、运营的【软江图灵】Web 平台、小程序及其后续更新版本。</p>
+              <h3>第二部分 隐私政策与联系我们</h3>
+              <p>我们仅在实现账号认证、边缘节点绑定（节点ID/运行状态遥测）及积分收款结算所必需的范围内收集并加密保护您的个人信息。</p>
+              <p>运营主体：【软江图灵科技有限公司】<br/>
+                 个人信息保护邮箱：<span class="mono">service@ruanjiangtuling.cn</span><br/>
+                 客服电话：<span class="mono">400-665-5689</span></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MOBILE FLOATING BOTTOM NAV ==================== -->
+  <nav class="mobile-bottom-nav" aria-label="移动端导航">
+    <button class="mnav-btn active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"/></svg>
+      <span>总览</span>
+    </button>
+    <button class="mnav-btn" data-nav="devices">
+      <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/></svg>
+      <span>设备</span>
+    </button>
+    <button class="mnav-btn" data-nav="earnings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-7"/></svg>
+      <span>收益</span>
+    </button>
+    <button class="mnav-btn" data-nav="mall">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 7V6a6 6 0 1 1 12 0v1h2a1 1 0 0 1 1 1l-1 12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2L3 8a1 1 0 0 1 1-1h2z"/></svg>
+      <span>商城</span>
+    </button>
+    <button class="mnav-btn" data-nav="mine">
+      <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7v1H4v-1z"/></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <!-- ==================== BIND NODE ID MODAL ==================== -->
+  <div class="modal-overlay" id="bindNodeModal">
+    <div class="modal-dialog glass-panel">
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow-tag">NODE PROVISIONING</span>
+          <h2>录入节点 ID · 设备上机绑定</h2>
+        </div>
+        <button class="modal-close" id="closeBindModal">✕</button>
+      </div>
+
+      <div class="modal-stepper">
+        <span class="mstep active">1. 录入节点ID</span>
+        <span class="msep">→</span>
+        <span class="mstep">2. 选择智算线路</span>
+        <span class="msep">→</span>
+        <span class="mstep">3. 节点上线</span>
+      </div>
+
+      <label class="field-label">选择接入链路</label>
+      <select class="dark-select" id="modalLineSelect">
+        <option value="软江图灵线路1">软江图灵线路1（华东智算高速专线）</option>
+        <option value="软江图灵线路2">软江图灵线路2（华南低延迟专线）</option>
+        <option value="软江图灵全球边缘节点">软江图灵全球边缘加速线路</option>
+      </select>
+
+      <div class="guide-box-dark">
+        <b>💡 设备上机指南</b>
+        <p>接通网线、接显示器/键盘，设备开机自动配置网络，登录页显示设备二维码；不在机器旁可 SSH 执行 <code>jarvisbind qrcode</code> 查看。</p>
+      </div>
+
+      <button class="scan-dropzone" id="modalScanBtn" type="button">
+        <div class="scan-laser"></div>
+        <svg class="icon-22 gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2zM19 14h2M14 19h2"/>
+        </svg>
+        <span>点击扫描设备二维码（自动识别节点ID）</span>
+      </button>
+
+      <label class="field-label">或手动录入节点 ID</label>
+      <div class="manual-row-dark">
+        <input class="dark-input" id="modalNodeInput" placeholder="输入设备上显示的节点ID，例如 RJTL-884210" />
+        <button class="btn-glass-sm" id="modalGenIdBtn" type="button">模拟识别</button>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn-glass" id="cancelBindModal">取消</button>
+        <button class="btn-gold" id="confirmBindModal">立即绑定并上线</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="ai-toast" id="aiToast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>软江图灵 · AI 旗舰版小程序</title>
+  <link rel="icon" type="image/png" href="./assets/logo-sm.png" />
+  <link rel="stylesheet" href="./mp-ai.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-gold"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <div class="stage-shell">
+    <!-- Desktop Showcase Sidebar (auto-hidden on mobile) -->
+    <aside class="showcase-sidebar" aria-label="AI 旗舰小程序页面导航">
+      <div class="sb-brand">
+        <div class="sb-logo-ring">
+          <img src="./assets/logo-sm.png" alt="软江图灵 Logo" />
+        </div>
+        <div>
+          <div class="sb-title">软江图灵</div>
+          <div class="sb-sub">AI 旗舰版 · 微信小程序</div>
+        </div>
+      </div>
+
+      <div class="sb-version-links">
+        <a href="./index.html" class="sb-ver-btn">Web 旗舰版</a>
+        <a href="./mp-ai.html" class="sb-ver-btn active">AI 小程序版</a>
+        <a href="./miniprogram.html" class="sb-ver-btn">原版还原</a>
+      </div>
+
+      <div class="sb-group">
+        <div class="sb-label">主标签页（底部悬浮导航）</div>
+        <button class="sb-pill active" data-jump="tab:home">智算总览</button>
+        <button class="sb-pill" data-jump="tab:devices">算力设备</button>
+        <button class="sb-pill" data-jump="tab:earnings">收益中心</button>
+        <button class="sb-pill" data-jump="tab:mall">算力商城</button>
+        <button class="sb-pill" data-jump="tab:mine">个人中心</button>
+      </div>
+
+      <div class="sb-group">
+        <div class="sb-label">原生滑入二级页</div>
+        <button class="sb-pill" data-jump="page:ranking">活跃排行</button>
+        <button class="sb-pill" data-jump="page:invite">推荐有礼</button>
+        <button class="sb-pill" data-jump="page:poster">分享海报</button>
+        <button class="sb-pill" data-jump="page:bindNode">录入节点ID</button>
+        <button class="sb-pill" data-jump="page:redeem">积分兑换</button>
+        <button class="sb-pill" data-jump="page:pointsDetail">积分明细</button>
+        <button class="sb-pill" data-jump="page:payout">收款账户</button>
+        <button class="sb-pill" data-jump="page:settings">系统设置</button>
+        <button class="sb-pill" data-jump="page:messages">消息中心</button>
+        <button class="sb-pill" data-jump="page:privacy">隐私协议</button>
+      </div>
+
+      <div class="sb-live-note">
+        <span class="pulse-dot"></span>
+        <span>内置 60fps 3D 算力球、实时 Sparkline、AI 调度流、动态设备遥测与高清海报导出。</span>
+      </div>
+    </aside>
+
+    <!-- ==================== PHONE MINI-PROGRAM VIEWPORT ==================== -->
+    <main class="mp-phone" id="mpPhone">
+      <div class="mp-ambient-inner" aria-hidden="true"></div>
+
+      <!-- ==================== MAIN 5 TABS ==================== -->
+      <div class="tab-container" id="tabContainer">
+
+        <!-- TAB 1: 智算总览 (HOME) -->
+        <section class="tab-view active" id="tab-home">
+          <header class="mp-header mp-header-home">
+            <div class="mp-brand">
+              <img src="./assets/logo-sm.png" alt="软江图灵" class="mp-brand-logo" />
+              <div class="mp-brand-txt">
+                <span class="mp-brand-cn">软江图灵</span>
+                <span class="mp-brand-en">AI COMPUTE</span>
+              </div>
+            </div>
+            <div class="mp-search-pill">
+              <svg class="icon-13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input type="text" id="homeSearchInput" placeholder="搜索节点或机型..." />
+            </div>
+            <div class="wx-capsule" aria-label="微信胶囊">
+              <span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span>
+            </div>
+          </header>
+
+          <div class="mp-scroll with-tabbar">
+            <!-- Hero AI Command Card with Embedded 3D Neural Globe -->
+            <div class="glass-card hero-ai-card">
+              <div class="hero-top-bar">
+                <div class="hero-user-info">
+                  <span class="hero-hello">下午好，用户0780</span>
+                  <span class="pro-tag">Pro 合伙人</span>
+                </div>
+                <button class="mode-chip" id="modeToggleBtn">
+                  <i class="pulse-dot cyan"></i>
+                  <span id="modeToggleLabel">实时数据</span>
+                </button>
+              </div>
+
+              <div class="hero-main-split">
+                <div class="hero-left-metrics">
+                  <div class="micro-label">累计总积分 <span class="mono gold">1积分=¥1</span></div>
+                  <div class="hero-amount mono">
+                    <span class="yen">¥</span><b id="heroPoints">12,846.50</b>
+                  </div>
+                  <div class="hero-delta-row mono">
+                    <span class="pill-green" id="heroTodayDelta">+¥428.60 今日</span>
+                    <span class="speed-txt" id="heroSpeed">+¥0.0052/s</span>
+                  </div>
+                </div>
+
+                <!-- Live 3D Neural Compute Sphere -->
+                <div class="mini-globe-wrap">
+                  <canvas id="miniGlobeCanvas" width="190" height="190"></canvas>
+                  <span class="globe-tag mono" id="globeSla">99.98%</span>
+                </div>
+              </div>
+
+              <div class="hero-tele-strip mono">
+                <div class="hts-item" data-switch-tab="devices">
+                  <span>在线节点</span>
+                  <b><i class="pulse-dot"></i> <em id="heroNodes">3 / 3</em> 台</b>
+                </div>
+                <div class="hts-vsep"></div>
+                <div class="hts-item" data-switch-tab="devices">
+                  <span>实时算力</span>
+                  <b class="cyan" id="heroTflops">412.8 T</b>
+                </div>
+                <div class="hts-vsep"></div>
+                <div class="hts-item" data-switch-tab="devices">
+                  <span>上行带宽</span>
+                  <b class="gold" id="heroBw">1.86 Gbps</b>
+                </div>
+              </div>
+
+              <div class="hero-btn-row">
+                <button class="btn-gold-mp" data-open="bindNode">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/>
+                  </svg>
+                  <span>扫码录入节点</span>
+                </button>
+                <button class="btn-glass-mp" data-open="invite">
+                  <svg class="icon-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="10" cy="8" r="4"/>
+                    <path d="M3 20c0-3.5 3.1-6 7-6 1.5 0 2.9.4 4 1"/>
+                    <path d="M18 14v6M15 17h6"/>
+                  </svg>
+                  <span>邀请有礼</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2x2 Live Telemetry KPI Matrix -->
+            <div class="section-row">
+              <h2>全网智算实时参数</h2>
+              <span class="mono live-clock" id="mpClock">19:03:20 CST</span>
+            </div>
+            <div class="kpi-2x2">
+              <div class="glass-card kpi-tile">
+                <div class="kt-head"><span>全网 FP16 算力</span><em class="pill-green mono">+3.8%</em></div>
+                <div class="kt-val mono" id="kPflops">184.62 <small>P</small></div>
+                <canvas class="spark-mini" id="sp1" width="150" height="32"></canvas>
+              </div>
+              <div class="glass-card kpi-tile">
+                <div class="kt-head"><span>实时边缘带宽</span><em class="pill-cyan mono">LIVE</em></div>
+                <div class="kt-val mono gold" id="kBw">42.85 <small>Tbps</small></div>
+                <canvas class="spark-mini" id="sp2" width="150" height="32"></canvas>
+              </div>
+              <div class="glass-card kpi-tile">
+                <div class="kt-head"><span>Token 吞吐</span><em class="pill-cyan mono">96.2%</em></div>
+                <div class="kt-val mono cyan" id="kTok">24,890 <small>/s</small></div>
+                <canvas class="spark-mini" id="sp3" width="150" height="32"></canvas>
+              </div>
+              <div class="glass-card kpi-tile">
+                <div class="kt-head"><span>平均调度延迟</span><em class="pill-gold mono">极速</em></div>
+                <div class="kt-val mono green" id="kLat">11.4 <small>ms</small></div>
+                <canvas class="spark-mini" id="sp4" width="150" height="32"></canvas>
+              </div>
+            </div>
+
+            <!-- Interactive Mobile Telemetry Area Chart -->
+            <div class="glass-card chart-card">
+              <div class="chart-card-head">
+                <div>
+                  <div class="cc-title">算力产出实时曲线</div>
+                  <div class="cc-sub mono" id="chartFocusVal">当前：¥20.60 / 5min</div>
+                </div>
+                <div class="mini-seg" id="mpChartSeg">
+                  <button class="active" data-m="yield">收益</button>
+                  <button data-m="tflops">算力</button>
+                  <button data-m="bw">带宽</button>
+                </div>
+              </div>
+              <canvas id="mpTrendCanvas" width="334" height="148"></canvas>
+            </div>
+
+            <!-- Live AI Dispatch Stream -->
+            <div class="section-row">
+              <h2>AI 智算调度实时流</h2>
+              <span class="stream-badge mono"><i class="pulse-dot"></i> STREAM</span>
+            </div>
+            <div class="glass-card stream-card" id="mpStreamList"></div>
+
+            <!-- Star Devices -->
+            <div class="section-row">
+              <h2>明星算力设备</h2>
+              <button class="sec-link gold" data-switch-tab="mall">进入商城 ›</button>
+            </div>
+            <div class="star-2col" id="mpHomeStarGrid"></div>
+
+            <!-- Leaderboard Preview -->
+            <div class="section-row">
+              <h2>活跃排行榜</h2>
+              <button class="sec-link" data-open="ranking">完整榜单 ›</button>
+            </div>
+            <div class="glass-card rank-preview-card">
+              <div class="inner-seg" id="mpHomeRankTabs">
+                <button class="active" data-rtype="user">用户收益榜</button>
+                <button data-rtype="device">设备收益榜</button>
+              </div>
+              <div id="mpHomeRankList"></div>
+            </div>
+
+            <!-- Industry Insights -->
+            <div class="section-row">
+              <h2>智算前沿资讯</h2>
+              <button class="sec-link" id="mpNewsMoreBtn">更多 ›</button>
+            </div>
+            <div class="glass-card news-mini-card">
+              <div class="nm-item">
+                <span class="nm-tag gold">公告</span>
+                <div class="nm-body">
+                  <b>软江图灵 Turing Engine v4.2 上线</b>
+                  <span>FP16 边缘推理吞吐提升 34%，全面覆盖线路1</span>
+                </div>
+              </div>
+              <div class="nm-item">
+                <span class="nm-tag cyan">洞察</span>
+                <div class="nm-body">
+                  <b>分布式边缘算力进入毫秒级 Token 分发时代</b>
+                  <span>闲置 GPU 与共享带宽协同创造持续数字资产</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: 我的设备 (DEVICES) -->
+        <section class="tab-view" id="tab-devices">
+          <header class="mp-header mp-header-center">
+            <div class="h-spacer"></div>
+            <h1 class="h-title">算力设备</h1>
+            <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+          </header>
+
+          <div class="mp-scroll with-tabbar">
+            <div class="glass-card dev-hero-card">
+              <div class="dh-top">
+                <div>
+                  <div class="micro-label">集群节点总览</div>
+                  <div class="dh-count mono">
+                    <b id="devTotalNum">3</b><span>台设备</span>
+                    <em class="pill-green"><i class="pulse-dot"></i> <span id="devRunNum">3</span> 台运行中</em>
+                  </div>
+                </div>
+                <div class="dh-power mono">
+                  <small>总算力</small>
+                  <b class="cyan" id="devSumTflops">412.8 T</b>
+                </div>
+              </div>
+              <div class="dh-bottom mono">
+                <span>平台购买 <b id="devPlatNum">2</b> 台</span>
+                <span>自有部署 <b id="devOwnNum">1</b> 台</span>
+                <span>今日产出 <b class="gold" id="devTodaySum">¥428.60</b></span>
+              </div>
+            </div>
+
+            <div class="dev-filter-row">
+              <div class="underline-tabs" id="mpDevFilterTabs">
+                <button class="active" data-f="all">全部</button>
+                <button data-f="platform">平台购买</button>
+                <button data-f="own">自有设备</button>
+              </div>
+              <button class="add-node-pill" data-open="bindNode">自有设备 <span>+</span></button>
+            </div>
+
+            <div id="mpDeviceList"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: 收益 (EARNINGS) -->
+        <section class="tab-view" id="tab-earnings">
+          <header class="mp-header mp-header-center">
+            <div class="h-spacer"></div>
+            <h1 class="h-title">收益中心</h1>
+            <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+          </header>
+
+          <div class="mp-scroll with-tabbar">
+            <div class="glass-card earn-gold-card">
+              <img src="./assets/logo.png" alt="" class="earn-wm" aria-hidden="true" />
+              <div class="eg-top">
+                <span class="micro-label">可用兑换积分</span>
+                <span class="rate-chip mono">1 积分 = ¥1.00</span>
+              </div>
+              <div class="eg-mid">
+                <div class="eg-val mono"><span>¥</span><b id="earnAvailNum">12,746.50</b></div>
+                <button class="btn-gold-xs" data-open="redeem">兑换</button>
+              </div>
+              <div class="eg-foot">
+                <span class="mono muted" style="font-size:11px">服务费 0.5% · T+1 极速到账</span>
+                <button class="sec-link gold" data-open="pointsDetail">积分明细 ›</button>
+              </div>
+            </div>
+
+            <div class="section-row"><h2>积分状态总览</h2></div>
+            <div class="glass-card status-4col mono">
+              <div><span class="s4-lbl">可用积分</span><b class="green" id="stAvail">12,746</b></div>
+              <div><span class="s4-lbl">待释放</span><b class="cyan">0</b></div>
+              <div><span class="s4-lbl">已兑换</span><b id="stRedeemed">24,600</b></div>
+              <div><span class="s4-lbl">活动赠送</span><b class="gold">100</b></div>
+            </div>
+
+            <div class="section-row">
+              <h2>最近收益记录</h2>
+              <button class="sec-link" data-open="pointsDetail">查看全部 ›</button>
+            </div>
+            <div id="mpEarnLedger"></div>
+          </div>
+        </section>
+
+        <!-- TAB 4: 商城 (MALL) -->
+        <section class="tab-view" id="tab-mall">
+          <header class="mp-header mp-header-center">
+            <div class="h-spacer"></div>
+            <h1 class="h-title">算力商城</h1>
+            <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+          </header>
+
+          <div class="mp-scroll with-tabbar">
+            <div class="glass-card mall-hero-card">
+              <img src="./assets/logo.png" alt="" class="mall-wm" aria-hidden="true" />
+              <div class="mall-brand-chip">
+                <img src="./assets/logo-sm.png" alt="软江图灵" />
+                <span>软江图灵官方自营</span>
+              </div>
+              <div class="mh-title">边缘 AI 算力硬件专区</div>
+              <div class="mh-sub">预装软江图灵调度固件 · 即插即用 · 自动结算</div>
+
+              <!-- Interactive Compact ROI Calculator -->
+              <div class="mini-roi-box">
+                <div class="mroi-top">
+                  <span>AI 收益测算</span>
+                  <b class="mono gold" id="mRoiQty">3 台</b>
+                </div>
+                <input type="range" id="mRoiSlider" min="1" max="20" value="3" />
+                <div class="mroi-grid mono">
+                  <div><small>预估月产</small><b class="green" id="mRoiMonth">¥11,880</b></div>
+                  <div><small>聚合算力</small><b class="cyan" id="mRoiPower">420 T</b></div>
+                  <div><small>参考回本</small><b class="gold" id="mRoiBack">2.4 月</b></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pill-scroll" id="mpMallCatPills">
+              <button class="pill-tab active" data-cat="all">全部机型</button>
+              <button class="pill-tab" data-cat="server">机架服务器</button>
+              <button class="pill-tab" data-cat="cloud">边缘云主机</button>
+              <button class="pill-tab" data-cat="gpu">GPU 推理节点</button>
+            </div>
+
+            <div id="mpMallList"></div>
+          </div>
+        </section>
+
+        <!-- TAB 5: 我的 (MINE) -->
+        <section class="tab-view" id="tab-mine">
+          <header class="mp-header mp-header-center">
+            <div class="h-spacer"></div>
+            <h1 class="h-title">我的</h1>
+            <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+          </header>
+
+          <div class="mp-scroll with-tabbar">
+            <div class="glass-card profile-gold-card">
+              <img src="./assets/logo.png" alt="" class="profile-wm" aria-hidden="true" />
+              <button class="profile-edit" id="mpEditProfileBtn" title="编辑资料">✎</button>
+              <div class="pg-top">
+                <div class="pg-avatar-ring">
+                  <img src="./assets/logo-sm.png" alt="软江图灵头像" />
+                </div>
+                <div>
+                  <div class="pg-name">用户0780 <span class="pro-tag">Pro</span></div>
+                  <div class="pg-uid mono">用户 ID: C00000193</div>
+                  <div class="pg-line">软江图灵线路1 · 节点健康 99.98%</div>
+                </div>
+              </div>
+
+              <div class="pg-stats mono">
+                <div data-switch-tab="devices"><b id="mineDevCount">3</b><span>在线设备</span></div>
+                <div class="pg-vsep"></div>
+                <div data-open="pointsDetail"><b class="gold" id="minePtsCount">12,846.50</b><span>累计积分</span></div>
+                <div class="pg-vsep"></div>
+                <div data-open="invite"><b class="cyan">100128</b><span>推荐码</span></div>
+              </div>
+            </div>
+
+            <div class="glass-card menu-group">
+              <div class="mg-head"><span>业务中心</span><em>企业服务</em></div>
+              <button class="mg-row" data-open="invite">
+                <span class="mg-ico gold-bg">✦</span>
+                <span class="mg-lbl">推荐有礼 & AI 分享海报</span>
+                <span class="mg-arr">›</span>
+              </button>
+              <button class="mg-row" data-open="payout">
+                <span class="mg-ico green-bg">¥</span>
+                <span class="mg-lbl">收款账户</span>
+                <span class="mg-arr">›</span>
+              </button>
+              <button class="mg-row" data-open="pointsDetail">
+                <span class="mg-ico cyan-bg">◈</span>
+                <span class="mg-lbl">积分明细</span>
+                <span class="mg-arr">›</span>
+              </button>
+            </div>
+
+            <div class="glass-card menu-group">
+              <button class="mg-row" data-open="messages">
+                <span class="mg-ico plain-ico">🔔</span>
+                <span class="mg-lbl">消息中心</span>
+                <span class="mg-badge mono">4</span>
+                <span class="mg-arr">›</span>
+              </button>
+              <button class="mg-row" data-open="settings">
+                <span class="mg-ico plain-ico">⚙</span>
+                <span class="mg-lbl">设置</span>
+                <span class="mg-arr">›</span>
+              </button>
+              <button class="mg-row danger" id="mpLogoutBtn">
+                <span class="mg-ico plain-ico">↪</span>
+                <span class="mg-lbl">退出登录</span>
+                <span class="mg-arr">›</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Floating Dark-Glass Capsule Tabbar -->
+        <nav class="floating-tabbar" aria-label="底部导航">
+          <button class="ftab active" data-tab="home">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"/></svg>
+            <span>总览</span>
+          </button>
+          <button class="ftab" data-tab="devices">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/></svg>
+            <span>设备</span>
+          </button>
+          <button class="ftab" data-tab="earnings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-7"/></svg>
+            <span>收益</span>
+          </button>
+          <button class="ftab" data-tab="mall">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 7V6a6 6 0 1 1 12 0v1h2a1 1 0 0 1 1 1l-1 12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2L3 8a1 1 0 0 1 1-1h2z"/></svg>
+            <span>商城</span>
+          </button>
+          <button class="ftab" data-tab="mine">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7v1H4v-1z"/></svg>
+            <span>我的</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- ==================== SLIDE-IN SUBPAGES ==================== -->
+
+      <!-- Subpage 1: 活跃排行 -->
+      <section class="subpage" id="page-ranking">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="h-title">活跃排行</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="sub-tabs-2" id="detailRankType">
+          <button class="active" data-rtype="user">用户榜</button>
+          <button data-rtype="device">设备榜</button>
+        </div>
+        <div class="pill-scroll" id="detailRankPeriod">
+          <button class="pill-tab active" data-p="all">总榜</button>
+          <button class="pill-tab" data-p="month">月榜</button>
+          <button class="pill-tab" data-p="week">周榜</button>
+          <button class="pill-tab" data-p="day">日榜</button>
+        </div>
+        <div class="mp-scroll">
+          <div class="glass-card" style="padding:6px 14px" id="detailRankList"></div>
+        </div>
+      </section>
+
+      <!-- Subpage 2: 推荐有礼 -->
+      <section class="subpage" id="page-invite">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="h-title">推荐有礼</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="mp-scroll">
+          <div class="glass-card invite-gold-card">
+            <div class="micro-label">我的专属推荐码</div>
+            <div class="inv-row">
+              <b class="inv-code mono gold">100128</b>
+              <button class="btn-gold-xs" data-copy="100128">复制</button>
+            </div>
+            <div class="inv-sep"></div>
+            <div class="micro-label">分享链接</div>
+            <div class="inv-row">
+              <div class="inv-url mono">https://cdn-h5.ruanjiangtuling.cloud/#/pages/login/index?code=100128</div>
+              <button class="btn-glass-xs" data-copy="https://cdn-h5.ruanjiangtuling.cloud/#/pages/login/index?code=100128">复制</button>
+            </div>
+            <button class="poster-bar-btn" data-open="poster">
+              <span>✦ 生成软江图灵 AI 专属海报</span>
+              <span>›</span>
+            </button>
+          </div>
+          <div class="section-row"><h2>推荐记录</h2></div>
+          <div class="glass-card empty-box">暂无推荐记录 · 点击上方生成海报邀请好友</div>
+        </div>
+      </section>
+
+      <!-- Subpage 3: 分享海报 -->
+      <section class="subpage" id="page-poster">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="h-title">分享海报</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="mp-scroll" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="poster-wrap">
+            <canvas id="mpPosterCanvas" width="750" height="1160"></canvas>
+          </div>
+          <button class="btn-gold-mp full" id="mpSavePosterBtn">保存到相册（导出 PNG）</button>
+        </div>
+      </section>
+
+      <!-- Subpage 4: 录入节点ID -->
+      <section class="subpage" id="page-bindNode">
+        <header class="mp-header mp-header-left">
+          <button class="back-circle" data-back>←</button>
+          <h1 class="h-title-left">录入节点ID</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="stepper-row">
+          <span class="st-pill active">录入节点ID</span>
+          <span>›</span>
+          <span class="st-pill">填写节点信息</span>
+          <span>›</span>
+          <span class="st-pill">绑定完成</span>
+        </div>
+        <div class="mp-scroll with-sticky">
+          <div class="field-lbl">选择接入链路</div>
+          <select class="dark-sel" id="mpLineSelect">
+            <option value="软江图灵线路1">软江图灵线路1（华东智算专线）</option>
+            <option value="软江图灵线路2">软江图灵线路2（华南低延迟专线）</option>
+            <option value="软江图灵全球边缘专线">软江图灵全球边缘加速线路</option>
+          </select>
+
+          <div class="glass-card guide-box">
+            <b>💡 设备上机指南</b>
+            <p>接通网线、接显示器/键盘，设备开机自动配置网络，登录页显示设备二维码；不在机器旁可 SSH 执行 <code>jarvisbind qrcode</code> 查看。</p>
+          </div>
+
+          <div class="scan-tip">将设备屏幕上的二维码放入框内</div>
+          <button class="scan-area" id="mpScanZone" type="button">
+            <div class="scan-beam"></div>
+            <span class="gold" style="font-weight:700">⛶ 点击扫描二维码识别节点ID</span>
+          </button>
+
+          <div class="glass-card manual-box">
+            <div class="field-lbl" style="margin-top:0">扫码不成功？手动录入节点ID</div>
+            <div class="manual-in-row">
+              <input class="dark-in" id="mpNodeInput" placeholder="输入设备上显示的节点ID" />
+              <button class="btn-glass-xs" id="mpGenNodeBtn" type="button">模拟</button>
+            </div>
+          </div>
+        </div>
+        <div class="sticky-foot">
+          <button class="btn-gold-mp full" id="mpConfirmBindBtn">下一步 · 绑定并上线</button>
+        </div>
+      </section>
+
+      <!-- Subpage 5: 积分兑换 -->
+      <section class="subpage" id="page-redeem">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="h-title">积分兑换</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="mp-scroll">
+          <div class="glass-card redeem-top-card">
+            <div>
+              <div class="micro-label">可兑换积分余额</div>
+              <div class="mono" style="font-size:28px;font-weight:800;margin-top:4px">¥<span id="rdAvail">12,746.50</span></div>
+              <div class="mono muted" style="font-size:11px;margin-top:4px">1积分 = ¥1.00 · 服务费0.5%</div>
+            </div>
+            <button class="btn-glass-xs" id="rdAllBtn">全部兑换</button>
+          </div>
+
+          <div class="glass-card redeem-form">
+            <div class="field-lbl" style="margin-top:0">兑换金额</div>
+            <div class="rd-input-row">
+              <span class="gold mono" style="font-size:20px;font-weight:800">¥</span>
+              <input type="number" id="rdAmountInput" placeholder="请输入兑换金额" min="0" />
+            </div>
+            <div class="rd-chips">
+              <button class="chip" data-amt="1000">¥1,000</button>
+              <button class="chip" data-amt="5000">¥5,000</button>
+              <button class="chip" data-amt="10000">¥10,000</button>
+            </div>
+
+            <div class="field-lbl">收款账户</div>
+            <select class="dark-sel" id="rdAccType">
+              <option value="personal">个人收款账户</option>
+              <option value="corporate">公户收款账户</option>
+            </select>
+
+            <button class="dashed-gold-btn" id="rdPayoutHint" data-open="payout">尚未绑定个人收款账户，点击设置 ›</button>
+
+            <div class="calc-mini mono">
+              <div><span>兑换金额</span><b id="rdGross">¥0.00</b></div>
+              <div><span>服务费（0.5%）</span><b id="rdFee">-¥0.00</b></div>
+              <div class="calc-line"></div>
+              <div><span>实际发放金额</span><b class="green" id="rdNet">¥0.00</b></div>
+            </div>
+          </div>
+
+          <button class="btn-gold-mp full" id="rdSubmitBtn" style="margin-top:12px">确认兑换</button>
+        </div>
+      </section>
+
+      <!-- Subpage 6: 积分明细 -->
+      <section class="subpage" id="page-pointsDetail">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="h-title">积分明细</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="mp-scroll">
+          <div class="glass-card" style="padding:16px">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div class="micro-label">可用兑换积分</div>
+                <div class="mono" style="font-size:28px;font-weight:800;margin-top:4px">¥<span id="pdAvail">12,746.50</span></div>
+                <div class="mono muted" style="font-size:11px;margin-top:4px">1积分 = ¥1.00 · 最低兑换 ¥100</div>
+              </div>
+              <button class="btn-gold-xs" data-open="redeem">兑换</button>
+            </div>
+            <div class="pd-2x2 mono">
+              <div class="pd-cell"><span>设备产出积分</span><b class="green" id="pdDev">¥12,746.50</b><small>累计 · 可兑换</small></div>
+              <div class="pd-cell"><span>活动赠送积分</span><b class="gold">¥100.00</b><small>累计 · 不可兑换</small></div>
+              <div class="pd-cell"><span>待释放</span><b class="cyan">¥0.00</b><small>兑换审核中</small></div>
+              <div class="pd-cell"><span>已兑换积分</span><b id="pdRedeemed">¥24,600.00</b><small>累计 · 已发放</small></div>
+            </div>
+          </div>
+          <div class="section-row"><h2>流水明细</h2></div>
+          <div id="pdLedgerList"></div>
+        </div>
+      </section>
+
+      <!-- Subpage 7: 收款账户 -->
+      <section class="subpage" id="page-payout">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="h-title">收款账户</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="mp-scroll with-sticky">
+          <div class="glass-card form-box">
+            <div class="gold-title">个人收款账户</div>
+            <label class="field-lbl"><i>*</i> 开户行</label>
+            <input class="dark-in" id="pBankIn" placeholder="如：招商银行深圳科技园支行" />
+            <label class="field-lbl"><i>*</i> 收款账户号</label>
+            <input class="dark-in" id="pAccIn" placeholder="请输入收款账户号" />
+            <label class="field-lbl"><i>*</i> 持卡人姓名</label>
+            <input class="dark-in" id="pNameIn" placeholder="如：张三" />
+          </div>
+          <div class="glass-card form-box" style="margin-top:12px">
+            <div class="gold-title">公户收款账户</div>
+            <label class="field-lbl"><i>*</i> 开户行</label>
+            <input class="dark-in" id="cBankIn" placeholder="如：中国工商银行深圳南山支行" />
+            <label class="field-lbl"><i>*</i> 收款账户号</label>
+            <input class="dark-in" id="cAccIn" placeholder="请输入收款账户号" />
+            <label class="field-lbl"><i>*</i> 公司名称</label>
+            <input class="dark-in" id="cCompIn" placeholder="如：深圳某某科技有限公司" />
+          </div>
+        </div>
+        <div class="sticky-foot">
+          <button class="btn-gold-mp full" id="mpSavePayoutBtn">保存收款账户</button>
+        </div>
+      </section>
+
+      <!-- Subpage 8: 设置 -->
+      <section class="subpage" id="page-settings">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="h-title">系统设置</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="mp-scroll">
+          <div class="glass-card menu-group" style="margin-top:0">
+            <button class="mg-row" id="mpSecRow"><span class="mg-lbl">账号与安全</span><span class="mg-arr">›</span></button>
+            <button class="mg-row" data-open="messages"><span class="mg-lbl">消息通知</span><span class="mg-arr">›</span></button>
+            <button class="mg-row" id="mpCacheRow"><span class="mg-lbl">清除缓存</span><span class="mono muted" id="mpCacheVal" style="font-size:12px">1.2MB</span><span class="mg-arr">›</span></button>
+            <button class="mg-row" data-open="privacy"><span class="mg-lbl">隐私协议</span><span class="mg-arr">›</span></button>
+            <div class="mg-row"><span class="mg-lbl">当前版本</span><span class="mono muted" style="font-size:12px">V1.0.0 · AI Edition</span></div>
+          </div>
+          <button class="glass-card logout-btn" id="mpSetLogoutBtn">退出登录</button>
+        </div>
+      </section>
+
+      <!-- Subpage 9: 消息中心 -->
+      <section class="subpage" id="page-messages">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="h-title">消息中心</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="sub-tabs-4" id="mpMsgTabs">
+          <button class="active" data-c="all">全部</button>
+          <button data-c="sys">系统通知</button>
+          <button data-c="earn">收益通知</button>
+          <button data-c="dev">设备通知</button>
+        </div>
+        <div class="mp-scroll" id="mpMsgList"></div>
+      </section>
+
+      <!-- Subpage 10: 用户协议及隐私政策 -->
+      <section class="subpage" id="page-privacy">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="h-title">用户协议及隐私政策</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="mp-scroll">
+          <article class="glass-card privacy-box">
+            <h2>【软江图灵】用户协议及隐私政策</h2>
+            <p class="p-meta">运营主体：【软江图灵科技有限公司】<br/>更新日期：2026年11月15日 · 生效日期：2026年11月15日</p>
+            <p>【特别提示】请您在使用软江图灵小程序之前，仔细阅读并充分理解本协议及隐私政策的全部内容。一旦您点击同意、授权登录或实际使用本小程序，即视为您已阅读并同意接受本协议约定。</p>
+            <h3>第一部分 用户协议</h3>
+            <p>1.1 本协议由您与【软江图灵科技有限公司】就您使用名为【软江图灵】的微信小程序及 AI 边缘算力服务所订立。</p>
+            <p>2.1 本小程序提供算力节点绑定、实时性能遥测、积分收益结算、设备商城选购及推荐合伙人等功能。</p>
+            <h3>第二部分 隐私政策与联系我们</h3>
+            <p>我们仅收集账号登录授权、节点ID绑定状态及您主动填写的收款结算信息，并采用加密传输存储保障安全。</p>
+            <p>运营主体：【软江图灵科技有限公司】<br/>邮箱：<span class="mono">service@ruanjiangtuling.cn</span><br/>客服电话：<span class="mono">400-665-5689</span></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Toast -->
+      <div class="mp-toast" id="mpToast"></div>
+    </main>
+  </div>
+
+  <script src="./mp-ai.js"></script>
+</body>
+</html>

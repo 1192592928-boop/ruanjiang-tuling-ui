@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>软江图灵 - 小程序 UI 界面</title>
+  <link rel="icon" type="image/png" href="./assets/logo-sm.png" />
+  <link rel="stylesheet" href="./miniprogram.css" />
+</head>
+<body>
+  <div class="workspace-shell">
+    <!-- Desktop Sidebar Navigator (hidden on narrow mobile screens) -->
+    <aside class="desktop-sidebar" aria-label="页面快速预览导航">
+      <div class="sidebar-brand">
+        <img src="./assets/logo-sm.png" alt="软江图灵 Logo" class="sidebar-logo" />
+        <div>
+          <div class="sidebar-title">软江图灵</div>
+          <div class="sidebar-sub">RUANJIANG TURING · 小程序 UI</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">主标签页（底部导航）</div>
+        <button class="nav-pill active" data-jump="tab:home">首页</button>
+        <button class="nav-pill" data-jump="tab:devices">我的设备</button>
+        <button class="nav-pill" data-jump="tab:earnings">收益</button>
+        <button class="nav-pill" data-jump="tab:mall">商城</button>
+        <button class="nav-pill" data-jump="tab:mine">我的</button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">二级功能页面</div>
+        <button class="nav-pill" data-jump="page:ranking">活跃排行</button>
+        <button class="nav-pill" data-jump="page:invite">推荐有礼</button>
+        <button class="nav-pill" data-jump="page:poster">分享海报</button>
+        <button class="nav-pill" data-jump="page:bindNode">录入节点ID</button>
+        <button class="nav-pill" data-jump="page:redeem">积分兑换</button>
+        <button class="nav-pill" data-jump="page:pointsDetail">积分明细</button>
+        <button class="nav-pill" data-jump="page:payout">收款账户</button>
+        <button class="nav-pill" data-jump="page:settings">设置</button>
+        <button class="nav-pill" data-jump="page:messages">消息中心</button>
+        <button class="nav-pill" data-jump="page:privacy">用户协议及隐私政策</button>
+      </div>
+
+      <div class="sidebar-tip">
+        提示：右侧手机界面完全可交互，支持点击卡片、切换榜单、扫码录入、生成与保存海报等。
+      </div>
+    </aside>
+
+    <!-- Phone Viewport -->
+    <main class="phone-frame" id="phoneFrame">
+      <!-- ==================== MAIN TAB VIEWS ==================== -->
+      <div class="tab-container" id="tabContainer">
+        <!-- 1. 首页 -->
+        <section class="tab-view active" id="tab-home">
+          <header class="mp-header mp-header-home">
+            <div class="brand-lockup">
+              <img src="./assets/logo-sm.png" alt="软江图灵" class="brand-logo" />
+              <div class="brand-text-wrap">
+                <div class="brand-name">软江图灵</div>
+                <div class="brand-en">RUANJIANG TURING</div>
+              </div>
+            </div>
+            <div class="search-pill" id="homeSearchTrigger">
+              <svg class="icon-14 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.5-3.5"></path>
+              </svg>
+              <input type="text" id="homeSearchInput" placeholder="搜索设备名称或设备..." />
+            </div>
+            <div class="wx-capsule" aria-label="微信胶囊按钮">
+              <span class="wx-dots">•••</span>
+              <span class="wx-sep"></span>
+              <span class="wx-minus">—</span>
+              <span class="wx-sep"></span>
+              <span class="wx-close">◎</span>
+            </div>
+          </header>
+
+          <div class="page-scroll with-tabbar">
+            <!-- Hero Greeting & Points Card -->
+            <div class="card hero-card">
+              <div class="hero-top">
+                <div class="hero-left">
+                  <div class="hero-greeting" id="greetingText">下午好，用户0780</div>
+                  <div class="hero-sub-label">累计积分</div>
+                  <div class="hero-amount-row">
+                    <span class="hero-yen">¥</span>
+                    <span class="hero-amount" id="homePointsVal">100</span>
+                  </div>
+                  <div class="hero-meta">≈ 100 积分 · 昨日已更新</div>
+                </div>
+                <div class="hero-actions">
+                  <button class="hero-action-btn" data-open="bindNode">
+                    <div class="hero-action-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+                        <line x1="4" y1="12" x2="20" y2="12"/>
+                      </svg>
+                    </div>
+                    <span>扫码</span>
+                  </button>
+                  <button class="hero-action-btn" data-open="invite">
+                    <div class="hero-action-icon">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="10" cy="8" r="4"/>
+                        <path d="M3 20c0-3.5 3.1-6 7-6 1.5 0 2.9.4 4 1"/>
+                        <path d="M18 14v6M15 17h6"/>
+                      </svg>
+                    </div>
+                    <span>邀请</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-divider"></div>
+
+              <div class="hero-stats">
+                <div class="hero-stat-item" data-switch-tab="devices">
+                  <div class="hero-stat-label">
+                    <svg class="stat-svg blue" viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="3" y="4" width="18" height="6" rx="2"/>
+                      <rect x="3" y="14" width="18" height="6" rx="2"/>
+                      <circle cx="7" cy="7" r="1" fill="#fff"/>
+                      <circle cx="7" cy="17" r="1" fill="#fff"/>
+                    </svg>
+                    <span>我的设备</span>
+                  </div>
+                  <div class="hero-stat-val"><span class="stat-num" id="homeDeviceTotal">0</span> 台</div>
+                </div>
+                <div class="hero-stat-vsep"></div>
+                <div class="hero-stat-item" data-switch-tab="devices">
+                  <div class="hero-stat-label">
+                    <span class="green-dot"></span>
+                    <span>运行中</span>
+                  </div>
+                  <div class="hero-stat-val"><span class="stat-num" id="homeDeviceRunning">0</span> 台</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 我的设备 Section -->
+            <div class="section-head">
+              <h2>我的设备</h2>
+              <button class="section-link muted" data-switch-tab="devices">全部 <span id="homeSectionDeviceCount">0</span> 台 ›</button>
+            </div>
+
+            <!-- 明星设备 Section -->
+            <div class="section-head">
+              <h2>明星设备</h2>
+              <button class="section-link blue" data-switch-tab="mall">进入商城 ›</button>
+            </div>
+            <div class="card star-devices-card">
+              <div class="star-grid">
+                <div class="star-item" data-product="huawei">
+                  <div class="star-info">
+                    <span class="hot-badge">热销推荐</span>
+                    <div class="star-title">华为Fusi...</div>
+                    <div class="star-sub">华为Fusio...</div>
+                    <div class="star-price">¥9,800</div>
+                  </div>
+                  <div class="star-thumb server-rack-thumb" aria-hidden="true">
+                    <div class="rack-face">
+                      <div class="rack-leds"><i></i><i></i><i class="g"></i></div>
+                      <div class="rack-bays"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                      <div class="rack-vents"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="star-item" data-product="gx99">
+                  <div class="star-info">
+                    <span class="hot-badge">热销推荐</span>
+                    <div class="star-title">云主机 G...</div>
+                    <div class="star-sub">云主机 GX-...</div>
+                    <div class="star-price">¥5,800</div>
+                  </div>
+                  <div class="star-thumb cloud-box-thumb" aria-hidden="true">
+                    <div class="tower-face">
+                      <div class="tower-blade"><i></i></div>
+                      <div class="tower-blade"><i></i></div>
+                      <div class="tower-blade"><i></i></div>
+                      <div class="tower-blade"><i></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 排行榜 Section -->
+            <div class="section-head">
+              <h2>排行榜</h2>
+              <button class="section-link muted" data-open="ranking">完整榜单 ›</button>
+            </div>
+            <div class="card rank-card">
+              <div class="inner-tabs" id="homeRankTabs">
+                <button class="inner-tab active" data-rank-type="user">用户收益榜</button>
+                <button class="inner-tab" data-rank-type="device">设备收益榜</button>
+              </div>
+              <div class="rank-list" id="homeRankList"></div>
+            </div>
+
+            <!-- 行业资讯 Section -->
+            <div class="section-head">
+              <h2>行业资讯</h2>
+              <button class="section-link muted" id="newsMoreBtn">更多 ›</button>
+            </div>
+            <div class="empty-news-wrap">
+              <svg class="news-empty-svg" viewBox="0 0 180 120" fill="none">
+                <defs>
+                  <linearGradient id="ng1" x1="30" y1="20" x2="150" y2="100" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#60A5FA"/>
+                    <stop offset="1" stop-color="#2563EB"/>
+                  </linearGradient>
+                  <linearGradient id="ng2" x1="60" y1="90" x2="120" y2="112" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#DBEAFE"/>
+                    <stop offset="1" stop-color="#93C5FD"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="90" cy="100" rx="44" ry="11" fill="url(#ng2)" opacity="0.65"/>
+                <ellipse cx="90" cy="96" rx="30" ry="7" fill="#60A5FA" opacity="0.35"/>
+                <path d="M36 72C48 92 132 92 146 64" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <rect x="64" y="32" width="58" height="42" rx="9" fill="#93C5FD" opacity="0.4" transform="rotate(6 93 53)"/>
+                <rect x="56" y="38" width="66" height="44" rx="10" fill="url(#ng1)"/>
+                <rect x="64" y="49" width="20" height="5" rx="2.5" fill="#EFF6FF"/>
+                <rect x="64" y="59" width="14" height="4" rx="2" fill="#BFDBFE"/>
+                <rect x="92" y="48" width="22" height="18" rx="4" fill="#EFF6FF" opacity="0.9"/>
+                <path d="M95 63l5-6 4 4 3-3 4 5H95z" fill="#3B82F6"/>
+                <circle cx="99" cy="53" r="2" fill="#60A5FA"/>
+                <circle cx="46" cy="52" r="5" fill="#BFDBFE"/>
+                <circle cx="136" cy="40" r="6" stroke="#3B82F6" stroke-width="2.5" fill="#EFF6FF"/>
+                <circle cx="142" cy="70" r="4" fill="#3B82F6"/>
+                <circle cx="48" cy="82" r="3.5" fill="#2563EB"/>
+              </svg>
+              <div class="empty-text">暂无更多内容</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 我的设备 -->
+        <section class="tab-view" id="tab-devices">
+          <header class="mp-header mp-header-center">
+            <div class="header-spacer"></div>
+            <h1 class="header-title">我的设备</h1>
+            <div class="wx-capsule">
+              <span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span>
+            </div>
+          </header>
+
+          <div class="page-scroll with-tabbar">
+            <div class="card device-hero-card">
+              <div class="device-hero-top">
+                <div>
+                  <div class="device-hero-label">设备总览</div>
+                  <div class="device-hero-count-row">
+                    <span class="device-hero-num" id="devicesTotalNum">0</span>
+                    <span class="device-hero-unit">台设备</span>
+                    <span class="running-pill"><i class="green-dot"></i> <span id="devicesRunNum">0</span> 台运行中</span>
+                  </div>
+                </div>
+                <div class="device-3d-art" aria-hidden="true">
+                  <svg viewBox="0 0 96 72" fill="none">
+                    <defs>
+                      <linearGradient id="srvTop" x1="16" y1="8" x2="86" y2="34" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#FFFFFF"/>
+                        <stop offset="1" stop-color="#BFDBFE"/>
+                      </linearGradient>
+                      <linearGradient id="srvSide" x1="16" y1="30" x2="86" y2="62" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#93C5FD"/>
+                        <stop offset="1" stop-color="#60A5FA"/>
+                      </linearGradient>
+                    </defs>
+                    <!-- Lower server block -->
+                    <path d="M12 45L42 35L86 46L56 58L12 45Z" fill="url(#srvTop)" opacity="0.9"/>
+                    <path d="M12 45L56 58V67L12 54V45Z" fill="#DBEAFE"/>
+                    <path d="M56 58L86 46V55L56 67V58Z" fill="url(#srvSide)"/>
+                    <circle cx="51" cy="60" r="2.2" fill="#2563EB"/>
+                    <rect x="19" y="50" width="16" height="2.4" rx="1.2" fill="#93C5FD"/>
+                    <!-- Upper server block -->
+                    <path d="M12 24L42 14L86 25L56 37L12 24Z" fill="url(#srvTop)"/>
+                    <path d="M12 24L56 37V46L12 33V24Z" fill="#EFF6FF"/>
+                    <path d="M56 37L86 25V34L56 46V37Z" fill="url(#srvSide)"/>
+                    <circle cx="51" cy="39" r="2.2" fill="#2563EB"/>
+                    <rect x="19" y="29" width="16" height="2.4" rx="1.2" fill="#93C5FD"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="device-hero-bottom">
+                <div class="device-sub-stat">
+                  <svg class="icon-15 blue" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6.5 19h11a4.5 4.5 0 0 0 .9-8.9A6 6 0 0 0 6.8 8.3 4 4 0 0 0 6.5 19z"/>
+                  </svg>
+                  <span>平台购买 <b id="devicesPlatformNum">0</b> 台</span>
+                </div>
+                <div class="device-sub-stat">
+                  <svg class="icon-15 green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="7" y="7" width="10" height="10" rx="2"/>
+                    <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
+                  </svg>
+                  <span>自有部署 <b id="devicesOwnNum">0</b> 台</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="device-filter-bar">
+              <div class="device-tabs" id="deviceFilterTabs">
+                <button class="dtab active" data-filter="all">全部</button>
+                <button class="dtab" data-filter="platform">平台购买</button>
+                <button class="dtab" data-filter="own">自有设备</button>
+              </div>
+              <button class="add-own-btn" data-open="bindNode">
+                <span>自有设备</span>
+                <span class="plus-circle">+</span>
+              </button>
+            </div>
+
+            <div class="device-list-area" id="deviceListArea">
+              <div class="empty-state-center">暂无相关设备</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 收益 -->
+        <section class="tab-view" id="tab-earnings">
+          <header class="mp-header mp-header-center">
+            <div class="header-spacer"></div>
+            <h1 class="header-title">收益</h1>
+            <div class="wx-capsule">
+              <span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span>
+            </div>
+          </header>
+
+          <div class="page-scroll with-tabbar">
+            <div class="card earn-hero-card">
+              <div class="earn-hero-top">
+                <div class="earn-hero-label">
+                  <svg class="icon-16 blue" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="2" y="5" width="20" height="14" rx="3"/>
+                    <circle cx="17" cy="12" r="1.5" fill="#fff"/>
+                  </svg>
+                  <span>可用兑换积分</span>
+                </div>
+                <span class="rate-pill">1 积分 = ¥1.00</span>
+              </div>
+
+              <div class="earn-hero-mid">
+                <div class="earn-big-val">
+                  <span class="hero-yen">¥</span>
+                  <span id="earnAvailableVal">0</span>
+                </div>
+                <button class="btn-primary-sm" data-open="redeem">兑换</button>
+              </div>
+
+              <div class="earn-hero-foot">
+                <button class="text-link-blue" data-open="pointsDetail">积分明细 ›</button>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h2>积分状态总览</h2>
+            </div>
+
+            <div class="card status-grid-card">
+              <div class="status-cell">
+                <div class="status-icon-box blue-bg">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3v-2c0 1.7-3.1 3-7 3s-7-1.3-7-3v2zm0 5c0 1.7 3.1 3 7 3s7-1.3 7-3v-2c0 1.7-3.1 3-7 3s-7-1.3-7-3v2z"/></svg>
+                </div>
+                <div class="status-name">可用积分</div>
+                <div class="status-num">0</div>
+              </div>
+              <div class="status-cell">
+                <div class="status-icon-box gray-bg">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+                </div>
+                <div class="status-name">待释放</div>
+                <div class="status-num">0</div>
+              </div>
+              <div class="status-cell">
+                <div class="status-icon-box green-bg">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <div class="status-name">已兑换</div>
+                <div class="status-num">0</div>
+              </div>
+              <div class="status-cell">
+                <div class="status-icon-box orange-bg">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 7h-2.2A3 3 0 0 0 12 4.3 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3h18V8a1 1 0 0 0-1-1zm-8 0H8.5a1 1 0 1 1 0-2c1.1 0 2.5 1.1 3.5 2zm3.5-2a1 1 0 1 1 0 2H12c1-.9 2.4-2 3.5-2zM4 13v6a2 2 0 0 0 2 2h5v-8H4zm9 8h5a2 2 0 0 0 2-2v-6h-7v8z"/></svg>
+                </div>
+                <div class="status-name">活动赠送</div>
+                <div class="status-num">100</div>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <h2>最近收益记录</h2>
+              <button class="section-link muted" data-open="pointsDetail">查看全部记录 ›</button>
+            </div>
+
+            <div class="card record-row-card" data-open="pointsDetail">
+              <div>
+                <div class="record-title">系统赠送积分</div>
+                <div class="record-date">2026-12-02</div>
+              </div>
+              <div class="record-right">
+                <div class="record-plus">+ 100</div>
+                <div class="record-sub">不可兑换</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 商城 -->
+        <section class="tab-view" id="tab-mall">
+          <header class="mp-header mp-header-center">
+            <div class="header-spacer"></div>
+            <h1 class="header-title">算力商城</h1>
+            <div class="wx-capsule">
+              <span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span>
+            </div>
+          </header>
+
+          <div class="page-scroll with-tabbar">
+            <div class="card mall-banner">
+              <div class="mall-banner-left">
+                <div class="mall-brand-tag">
+                  <img src="./assets/logo-sm.png" alt="软江图灵" />
+                  <span>软江图灵官方自营</span>
+                </div>
+                <div class="mall-banner-title">边缘算力节点专区</div>
+                <div class="mall-banner-sub">即插即用 · 智能调度 · 稳定收益</div>
+              </div>
+              <img src="./assets/logo.png" alt="" class="mall-banner-watermark" />
+            </div>
+
+            <div class="mall-filter-pills" id="mallFilterPills">
+              <button class="pill-btn active" data-cat="all">全部设备</button>
+              <button class="pill-btn" data-cat="server">机架服务器</button>
+              <button class="pill-btn" data-cat="cloud">边缘云主机</button>
+            </div>
+
+            <div class="mall-list" id="mallList"></div>
+          </div>
+        </section>
+
+        <!-- 5. 我的 -->
+        <section class="tab-view" id="tab-mine">
+          <header class="mp-header mp-header-center">
+            <div class="header-spacer"></div>
+            <h1 class="header-title">我的</h1>
+            <div class="wx-capsule">
+              <span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span>
+            </div>
+          </header>
+
+          <div class="page-scroll with-tabbar">
+            <!-- Blue Wave User Card with 软江图灵 Logo Avatar & Watermark -->
+            <div class="profile-hero-card">
+              <img src="./assets/logo.png" alt="" class="profile-watermark" aria-hidden="true" />
+              <button class="profile-edit-btn" id="editProfileBtn" title="编辑资料">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                </svg>
+              </button>
+
+              <div class="profile-top-row">
+                <div class="profile-avatar-ring">
+                  <img src="./assets/logo-sm.png" alt="软江图灵头像" class="profile-avatar" />
+                </div>
+                <div class="profile-info">
+                  <div class="profile-name" id="profileNickname">用户0780</div>
+                  <div class="profile-handle">用户0780</div>
+                  <div class="profile-id">用户 ID: C00000193</div>
+                </div>
+              </div>
+
+              <div class="profile-stats-glass">
+                <div class="profile-stat-col" data-switch-tab="devices">
+                  <div class="pstat-num" id="mineDeviceCount">0</div>
+                  <div class="pstat-label">设备</div>
+                </div>
+                <div class="profile-stat-divider"></div>
+                <div class="profile-stat-col" data-open="pointsDetail">
+                  <div class="pstat-num">100</div>
+                  <div class="pstat-label">累计积分</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 业务中心 -->
+            <div class="card menu-card">
+              <div class="menu-card-head">
+                <span class="menu-card-title">业务中心</span>
+                <span class="menu-card-sub">企业服务</span>
+              </div>
+              <button class="menu-item" data-open="payout">
+                <span class="menu-icon green-soft">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="12" r="1.4" fill="#fff"/></svg>
+                </span>
+                <span class="menu-text">收款账户</span>
+                <span class="menu-arrow">›</span>
+              </button>
+              <button class="menu-item" data-open="pointsDetail">
+                <span class="menu-icon orange-soft">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3v-2c0 1.7-3.1 3-7 3s-7-1.3-7-3v2zm0 5c0 1.7 3.1 3 7 3s7-1.3 7-3v-2c0 1.7-3.1 3-7 3s-7-1.3-7-3v2z"/></svg>
+                </span>
+                <span class="menu-text">积分明细</span>
+                <span class="menu-arrow">›</span>
+              </button>
+            </div>
+
+            <!-- 设置 & 退出登录 -->
+            <div class="card menu-card">
+              <button class="menu-item" data-open="settings">
+                <span class="menu-icon plain-gray">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/>
+                    <line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/>
+                    <line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2" fill="currentColor"/>
+                  </svg>
+                </span>
+                <span class="menu-text">设置</span>
+                <span class="menu-arrow">›</span>
+              </button>
+              <button class="menu-item danger" id="mineLogoutBtn">
+                <span class="menu-icon plain-red">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                </span>
+                <span class="menu-text">退出登录</span>
+                <span class="menu-arrow">›</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Floating Bottom Capsule Tab Bar -->
+        <nav class="floating-tabbar" id="floatingTabbar" aria-label="底部主导航">
+          <button class="tab-btn active" data-tab="home">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"/></svg>
+            <span>首页</span>
+          </button>
+          <button class="tab-btn" data-tab="devices">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/><circle cx="7" cy="7.2" r="1.1" fill="#fff"/><circle cx="7" cy="16.8" r="1.1" fill="#fff"/></svg>
+            <span>设备</span>
+          </button>
+          <button class="tab-btn" data-tab="earnings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-7"/></svg>
+            <span>收益</span>
+          </button>
+          <button class="tab-btn" data-tab="mall">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 7V6a6 6 0 1 1 12 0v1h2a1 1 0 0 1 1 1l-1 12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2L3 8a1 1 0 0 1 1-1h2zm2 0h8V6a4 4 0 1 0-8 0v1z"/></svg>
+            <span>商城</span>
+          </button>
+          <button class="tab-btn" data-tab="mine">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7v1H4v-1z"/></svg>
+            <span>我的</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- ==================== SUBPAGES (SLIDE-IN STACK) ==================== -->
+
+      <!-- Subpage: 活跃排行 -->
+      <section class="subpage" id="page-ranking">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="header-title">活跃排行</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="sub-top-tabs" id="rankingPrimaryTabs">
+          <button class="sub-tab active" data-rtype="user">用户榜</button>
+          <button class="sub-tab" data-rtype="device">设备榜</button>
+        </div>
+        <div class="period-pills" id="rankingPeriodPills">
+          <button class="pill-btn active" data-period="all">总榜</button>
+          <button class="pill-btn" data-period="month">月榜</button>
+          <button class="pill-btn" data-period="week">周榜</button>
+          <button class="pill-btn" data-period="day">日榜</button>
+        </div>
+        <div class="page-scroll">
+          <div class="card rank-detail-card" id="rankingDetailList"></div>
+        </div>
+      </section>
+
+      <!-- Subpage: 推荐有礼 -->
+      <section class="subpage" id="page-invite">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="header-title">推荐有礼</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="page-scroll">
+          <div class="invite-hero-card">
+            <div class="invite-block">
+              <div class="invite-label">
+                <span class="invite-badge-icon">🎫</span>
+                <span>我的推荐码</span>
+              </div>
+              <div class="invite-row">
+                <div class="invite-code">100128</div>
+                <button class="btn-white-pill" data-copy="100128">复制</button>
+              </div>
+            </div>
+
+            <div class="invite-divider"></div>
+
+            <div class="invite-block">
+              <div class="invite-label">
+                <span class="invite-badge-icon">🔗</span>
+                <span>分享链接</span>
+              </div>
+              <div class="invite-row">
+                <div class="invite-url">https://cdn-h5.ruanjiangtuling.cloud/#/pages/login/index?code=100128</div>
+                <button class="btn-white-pill" data-copy="https://cdn-h5.ruanjiangtuling.cloud/#/pages/login/index?code=100128">复制</button>
+              </div>
+            </div>
+
+            <button class="poster-entry-bar" data-open="poster">
+              <span class="poster-entry-left">
+                <svg class="icon-16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span>生成海报</span>
+              </span>
+              <span>›</span>
+            </button>
+          </div>
+
+          <div class="bar-section-title">推荐记录</div>
+          <div class="card invite-empty-card">
+            <svg class="gift-empty-icon" viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="18" width="32" height="6" rx="2" fill="#B8CDF8"/>
+              <rect x="11" y="26" width="26" height="14" rx="2" fill="#B8CDF8"/>
+              <rect x="22" y="18" width="4" height="22" fill="#FFFFFF"/>
+              <path d="M24 18c-3-6-9-6-9-2s6 2 9 2zm0 0c3-6 9-6 9-2s-6 2-9 2z" stroke="#B8CDF8" stroke-width="3" fill="none"/>
+            </svg>
+            <div class="empty-text">暂无推荐记录</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subpage: 分享海报 -->
+      <section class="subpage" id="page-poster">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="header-title">分享海报</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="page-scroll poster-page-scroll">
+          <div class="poster-stage">
+            <canvas id="posterCanvas" width="750" height="1180"></canvas>
+          </div>
+          <button class="btn-full-blue poster-save-btn" id="savePosterBtn">保存到相册</button>
+        </div>
+      </section>
+
+      <!-- Subpage: 录入节点ID -->
+      <section class="subpage" id="page-bindNode">
+        <header class="mp-header mp-header-left">
+          <button class="back-circle-btn" data-back>←</button>
+          <h1 class="header-title-left">录入节点ID</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+
+        <div class="stepper-bar" id="bindStepper">
+          <span class="step-item active" data-step="1">录入节点ID</span>
+          <span class="step-sep">›</span>
+          <span class="step-item" data-step="2">填写节点信息</span>
+          <span class="step-sep">›</span>
+          <span class="step-item" data-step="3">绑定完成</span>
+        </div>
+
+        <div class="page-scroll with-sticky-btn" id="bindStep1">
+          <div class="field-caption">选择链路</div>
+          <div class="select-card">
+            <select id="nodeLineSelect">
+              <option value="软江图灵线路1">软江图灵线路1</option>
+              <option value="软江图灵线路2">软江图灵线路2</option>
+              <option value="软江图灵华东智算专线">软江图灵华东智算专线</option>
+            </select>
+            <span class="select-chevron">⌄</span>
+          </div>
+
+          <div class="card guide-card">
+            <div class="guide-head">
+              <span class="guide-bulb">💡</span>
+              <span>设备上机</span>
+            </div>
+            <p class="guide-desc">
+              接通网线、接显示器/键盘，设备开机自动配置网络，登录页显示设备二维码；不在机器旁可 SSH 执行 <code>jarvisbind qrcode</code> 查看。
+            </p>
+          </div>
+
+          <div class="scan-caption">将设备屏幕上的二维码放入框内</div>
+
+          <button class="scan-box" id="scanQrZone" type="button">
+            <svg class="icon-18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 19h2v2h-2zM19 14h2M14 19h2"/>
+            </svg>
+            <span>二维码扫描区</span>
+          </button>
+          <div class="scan-sub-tip">二维码内含节点ID · 点击扫描区扫码</div>
+
+          <div class="card manual-node-card">
+            <div class="manual-title">扫码不成功？手动录入节点ID</div>
+            <div class="manual-input-wrap">
+              <input type="text" id="manualNodeInput" placeholder="输入设备上显示的节点ID" />
+              <button class="manual-scan-icon" id="manualFillBtn" type="button" title="模拟扫码填充">
+                <svg class="icon-16 blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h4v4h-4z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sticky-bottom-bar">
+          <button class="btn-gradient-pill" id="bindNextBtn">下一步</button>
+        </div>
+      </section>
+
+      <!-- Subpage: 积分兑换 -->
+      <section class="subpage" id="page-redeem">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="header-title">积分兑换</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="page-scroll">
+          <div class="card redeem-balance-card">
+            <div>
+              <div class="redeem-label">可兑换积分余额</div>
+              <div class="redeem-big">¥0</div>
+              <div class="redeem-meta">1积分 = ¥1.00 · 服务费0.5%</div>
+            </div>
+            <button class="btn-outline-pill" id="redeemAllTopBtn">全部兑换</button>
+          </div>
+
+          <div class="card redeem-form-card">
+            <div class="form-sec-title">兑换金额</div>
+            <div class="money-input-row">
+              <span class="money-yen">¥</span>
+              <input type="number" id="redeemAmountInput" placeholder="请输入兑换金额" min="0" />
+            </div>
+            <div class="quick-amounts">
+              <button class="amt-chip" data-amt="1000">¥1,000</button>
+              <button class="amt-chip" data-amt="5000">¥5,000</button>
+              <button class="amt-chip" data-amt="10000">¥10,000</button>
+              <button class="amt-chip" data-amt="0">全部</button>
+            </div>
+            <div class="redeem-helper">当前可兑换积分余额 ¥0</div>
+
+            <div class="form-sec-title" style="margin-top: 16px;">收款账户</div>
+            <div class="select-bordered">
+              <select id="redeemAccountType">
+                <option value="personal">个人收款账户</option>
+                <option value="corporate">公户收款账户</option>
+              </select>
+              <span class="select-tri">▾</span>
+            </div>
+
+            <button class="dashed-bind-btn" id="redeemPayoutStatusBtn" data-open="payout">
+              尚未绑定个人收款账户，点击设置 ›
+            </button>
+
+            <div class="calc-summary-box">
+              <div class="calc-row"><span>兑换金额</span><b id="calcGross">¥0</b></div>
+              <div class="calc-row"><span>服务费（0.5%）</span><b id="calcFee">-¥0</b></div>
+              <div class="calc-divider"></div>
+              <div class="calc-row"><span>实际发放金额</span><b class="green-val" id="calcNet">¥0</b></div>
+            </div>
+          </div>
+
+          <button class="btn-disabled-pill" id="confirmRedeemBtn">确认兑换</button>
+
+          <div class="section-head" style="margin-top: 16px;">
+            <h2>最近兑换记录</h2>
+          </div>
+          <div class="empty-text" style="padding: 16px 0;">暂无兑换记录</div>
+        </div>
+      </section>
+
+      <!-- Subpage: 积分明细 -->
+      <section class="subpage" id="page-pointsDetail">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="header-title">积分明细</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="page-scroll">
+          <div class="card points-overview-card">
+            <div class="po-top">
+              <div>
+                <div class="redeem-label">可用兑换积分</div>
+                <div class="redeem-big">¥0</div>
+                <div class="redeem-meta">1积分 = ¥1.00 · 最低兑换 ¥100</div>
+              </div>
+              <button class="btn-outline-pill" data-open="redeem">兑换</button>
+            </div>
+
+            <div class="po-grid">
+              <div class="po-cell">
+                <div class="po-cell-label">💻 设备产出积分</div>
+                <div class="po-cell-val green">¥0</div>
+                <div class="po-cell-sub">累计 · 产出积分</div>
+              </div>
+              <div class="po-cell">
+                <div class="po-cell-label">⚡ 活动赠送积分</div>
+                <div class="po-cell-val orange">¥100</div>
+                <div class="po-cell-sub">累计 · 不可兑换 · 限时</div>
+              </div>
+              <div class="po-cell">
+                <div class="po-cell-label">⏳ 待释放</div>
+                <div class="po-cell-val gray">¥0</div>
+                <div class="po-cell-sub">兑换审核中</div>
+              </div>
+              <div class="po-cell">
+                <div class="po-cell-label">💳 已兑换积分</div>
+                <div class="po-cell-val dark">¥0</div>
+                <div class="po-cell-sub">累计 · 已发放</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card po-status-card">
+            <div class="po-status-head">
+              <b>积分状态</b>
+              <span>更新于 2026-12-02 16:59</span>
+            </div>
+            <div class="po-status-row">
+              <div><b class="blue">¥0</b><span>可兑换</span></div>
+              <div><b class="gray">¥0</b><span>待释放</span></div>
+              <div><b class="dark">¥0</b><span>已兑换</span></div>
+              <div><b class="orange">¥100</b><span>活动赠送</span></div>
+            </div>
+          </div>
+
+          <div class="card gift-record-card">
+            <div class="gift-record-left">
+              <div class="gift-thumb">🎁</div>
+              <div>
+                <div class="record-title">系统赠送积分</div>
+                <div class="record-date">2026-12-02</div>
+              </div>
+            </div>
+            <div class="gift-record-right">
+              <div class="orange-val">¥100</div>
+              <span class="tag-orange-soft">不可兑换</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subpage: 收款账户 -->
+      <section class="subpage" id="page-payout">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="header-title">收款账户</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="page-scroll with-sticky-btn">
+          <div class="card form-group-card">
+            <div class="bar-card-title">个人收款账户</div>
+            <div class="form-row">
+              <label><i>*</i> 开户行</label>
+              <input type="text" id="pBank" placeholder="如：招商银行深圳科技园支行" />
+            </div>
+            <div class="form-row">
+              <label><i>*</i> 收款账户号</label>
+              <input type="text" id="pAccount" placeholder="请输入收款账户号" />
+            </div>
+            <div class="form-row">
+              <label><i>*</i> 持卡人姓名</label>
+              <input type="text" id="pName" placeholder="如：张三" />
+            </div>
+          </div>
+
+          <div class="card form-group-card">
+            <div class="bar-card-title">公户收款账户</div>
+            <div class="form-row">
+              <label><i>*</i> 开户行</label>
+              <input type="text" id="cBank" placeholder="如：中国工商银行深圳南山支行" />
+            </div>
+            <div class="form-row">
+              <label><i>*</i> 收款账户号</label>
+              <input type="text" id="cAccount" placeholder="请输入收款账户号" />
+            </div>
+            <div class="form-row">
+              <label><i>*</i> 公司名称</label>
+              <input type="text" id="cCompany" placeholder="如：深圳某某科技有限公司" />
+            </div>
+          </div>
+        </div>
+        <div class="sticky-bottom-bar">
+          <button class="btn-full-blue" id="savePayoutBtn">保存</button>
+        </div>
+      </section>
+
+      <!-- Subpage: 设置 -->
+      <section class="subpage" id="page-settings">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="header-title">设置</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="page-scroll">
+          <div class="card settings-list-card">
+            <button class="settings-row" id="accountSecurityRow">
+              <span class="set-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 3.5v6c0 5.1-3.4 9.7-8 11-4.6-1.3-8-5.9-8-11v-6L12 2z"/></svg>
+              </span>
+              <span class="set-label">账号与安全</span>
+              <span class="menu-arrow">›</span>
+            </button>
+            <button class="settings-row" data-open="messages">
+              <span class="set-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2h-4.4A2.2 2.2 0 0 0 12 22zm6.5-6v-5a6.5 6.5 0 0 0-5-6.3V4a1.5 1.5 0 0 0-3 0v.7a6.5 6.5 0 0 0-5 6.3v5l-2 2v1h17v-1l-2-2z"/></svg>
+              </span>
+              <span class="set-label">消息通知</span>
+              <span class="menu-arrow">›</span>
+            </button>
+            <button class="settings-row" id="clearCacheRow">
+              <span class="set-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.3 4.7a1 1 0 0 0-1.4 0l-6.6 6.6-2.5-1.1a1 1 0 0 0-1.1.2L3.3 15a1 1 0 0 0 .2 1.6l4 2.4a1 1 0 0 0 1.2-.2l4.5-4.5a1 1 0 0 0 .2-1.1l-1.1-2.5 7-7a1 1 0 0 0 0-1.4z"/></svg>
+              </span>
+              <span class="set-label">清除缓存</span>
+              <span class="set-value" id="cacheSizeText">1MB</span>
+              <span class="menu-arrow">›</span>
+            </button>
+            <button class="settings-row" data-open="privacy">
+              <span class="set-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2zm-7-3a2 2 0 1 1 4 0v3h-4V7z"/></svg>
+              </span>
+              <span class="set-label">隐私协议</span>
+              <span class="menu-arrow">›</span>
+            </button>
+            <div class="settings-row no-hover">
+              <span class="set-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M18 8.5c0 4-4 5.5-12 5.5"/></svg>
+              </span>
+              <span class="set-label">当前版本</span>
+              <span class="set-value">V1.0.0</span>
+            </div>
+          </div>
+
+          <button class="card logout-card-btn" id="settingsLogoutBtn">退出登录</button>
+        </div>
+      </section>
+
+      <!-- Subpage: 消息中心 -->
+      <section class="subpage" id="page-messages">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="header-title">消息中心</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="msg-tabs" id="messageTabs">
+          <button class="msg-tab active">系统通知</button>
+          <button class="msg-tab">收益通知</button>
+          <button class="msg-tab">设备通知</button>
+          <button class="msg-tab">活动通知</button>
+        </div>
+        <div class="page-scroll">
+          <div class="empty-state-center">暂无消息</div>
+        </div>
+      </section>
+
+      <!-- Subpage: 用户协议及隐私政策 -->
+      <section class="subpage" id="page-privacy">
+        <header class="mp-header mp-header-center">
+          <button class="back-btn" data-back>‹</button>
+          <h1 class="header-title">用户协议及隐私政策</h1>
+          <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-minus">—</span><span class="wx-sep"></span><span class="wx-close">◎</span></div>
+        </header>
+        <div class="page-scroll privacy-scroll">
+          <article class="privacy-doc">
+            <h2>【软江图灵】用户协议及隐私政策</h2>
+            <p class="doc-meta">运营主体：【软江图灵科技有限公司】</p>
+            <p class="doc-meta">更新日期：【2026年11月15日】 &nbsp; 生效日期：【2026年11月15日】</p>
+
+            <p>【特别提示】请您在使用本小程序之前，仔细阅读并充分理解本协议及隐私政策的全部内容，特别是以加粗形式提示您注意的条款。一旦您点击同意、注册、登录或实际使用本小程序，即视为您已阅读并同意接受本协议及隐私政策的全部约定。如您不同意本协议任何内容，请立即停止注册或使用。</p>
+
+            <h3>第一部分 &nbsp; 用户协议</h3>
+            <h4>第一条 &nbsp; 协议的确认与接受</h4>
+            <p>1.1 本协议由您（以下简称“用户”或“您”）与【软江图灵科技有限公司】（以下简称“我们”或“运营者”）就您使用本小程序服务所订立的契约。</p>
+            <p>1.2 您通过微信授权登录、注册账号、浏览或使用本小程序提供的任何服务，即表示您已充分阅读、理解并接受本协议的全部内容，本协议即在您与我们之间产生法律效力。</p>
+            <p>1.3 我们有权根据法律法规变化及业务调整不时修订本协议。修订后的协议一经在小程序内公布即生效，您继续使用服务即视为接受修订后的协议；若您不同意修订内容，应停止使用本小程序。</p>
+
+            <h4>第二条 &nbsp; 定义</h4>
+            <p>2.1 本小程序：指由【软江图灵科技有限公司】开发、运营的，依托微信平台提供的名为【软江图灵】的小程序及其后续更新版本。</p>
+            <p>2.2 用户：指通过微信账号授权登录并使用本小程序服务的自然人。</p>
+            <p>2.3 服务：指我们通过本小程序向您提供的各类功能、内容及相关服务，具体以本小程序实际提供的功能为准。</p>
+
+            <h3>第二部分 &nbsp; 隐私政策</h3>
+            <h4>第一条 &nbsp; 我们如何收集您的个人信息</h4>
+            <p>（一）账号注册与登录：当您使用微信授权登录本小程序时，我们会收集您的微信昵称、头像、OpenID、UnionID等信息，用于为您创建账号、识别身份。</p>
+            <p>（二）设备与收益服务：当您使用设备绑定、算力节点管理、积分兑换及收款账户配置功能时，我们会收集必要的设备节点ID、网络状态及您主动填写的收款账户信息。</p>
+
+            <h4>第九条 &nbsp; 联系我们</h4>
+            <p>如您对本政策或您的个人信息处理有任何疑问、意见、投诉或举报，可通过以下方式与我们联系：</p>
+            <p>运营主体：【软江图灵科技有限公司】</p>
+            <p>个人信息保护负责人/部门邮箱：【service@ruanjiangtuling.cn】</p>
+            <p>客服电话：【400-665-5689】</p>
+            <p>我们将在收到您的反馈后15个工作日内予以答复。</p>
+            <p class="doc-sign">【软江图灵科技有限公司】<br/>【2026年11月15日】</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Toast & Confirm Modal -->
+      <div class="mp-toast" id="mpToast"></div>
+
+      <div class="mp-modal-mask" id="mpModalMask">
+        <div class="mp-modal">
+          <div class="mp-modal-title" id="mpModalTitle">提示</div>
+          <div class="mp-modal-body" id="mpModalBody"></div>
+          <div class="mp-modal-actions">
+            <button class="modal-btn cancel" id="mpModalCancel">取消</button>
+            <button class="modal-btn confirm" id="mpModalConfirm">确定</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./miniprogram.js"></script>
+</body>
+</html>
