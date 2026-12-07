@@ -1,136 +1,20 @@
 (() => {
-  const state = {
-    activeTab: 'home',
-    activeSubpage: null,
-    activeDetailTab: 'specs',
-    copyMode: 'yuan', // 'yuan' | 'points'
-    searchQuery: '',
-    totalYield: 9039.7,
-    availableYield: 2860.0,
-    pendingYield: 680.0,
-    servers: [
-      {
-        id: 'RJTL-001',
-        name: '算力服务器 #1',
-        online: true,
-        temp: 50,
-        vram: 49,
-        load: 80,
-        power: 181,
-        netPeak: 898,
-        cuda: '13.0',
-        todayTask: '19小时05分',
-        yesterdayTask: '1小时50分',
-        bindDate: '2026-09-27',
-        todayEarn: 4.32,
-      },
-      {
-        id: 'RJTL-002',
-        name: '算力服务器 #2',
-        online: true,
-        temp: 54,
-        vram: 45,
-        load: 82,
-        power: 194,
-        netPeak: 862,
-        cuda: '13.0',
-        todayTask: '18小时42分',
-        yesterdayTask: '21小时15分',
-        bindDate: '2026-09-27',
-        todayEarn: 4.08,
-      },
-      {
-        id: 'RJTL-003',
-        name: '算力服务器 #3',
-        online: true,
-        temp: 59,
-        vram: 49,
-        load: 89,
-        power: 209,
-        netPeak: 700,
-        cuda: '13.0',
-        todayTask: '17小时30分',
-        yesterdayTask: '20小时10分',
-        bindDate: '2026-10-03',
-        todayEarn: 3.76,
-      },
-      {
-        id: 'RJTL-004',
-        name: '算力服务器 #4',
-        online: true,
-        temp: 56,
-        vram: 45,
-        load: 83,
-        power: 171,
-        netPeak: 758,
-        cuda: '13.0',
-        todayTask: '16小时48分',
-        yesterdayTask: '19小时35分',
-        bindDate: '2026-10-12',
-        todayEarn: 3.54,
-      },
-      {
-        id: 'RJTL-005',
-        name: '算力服务器 #5',
-        online: false,
-        temp: 0,
-        vram: 0,
-        load: 0,
-        power: 0,
-        netPeak: 0,
-        cuda: '13.0',
-        todayTask: '0小时00分',
-        yesterdayTask: '12小时20分',
-        bindDate: '2026-10-18',
-        todayEarn: 0,
-      },
+  const CMS_KEY = 'rjtl_cms_v1';
+
+  const DEFAULT_CMS = {
+    tutorialTitle: '新人教程',
+    tutorials: [
+      { id: 't1', title: '选购并签署算力托管协议', content: '联系软江图灵销售完成算力设备采购与托管协议签署，获取专属订单号与设备领取码。' },
+      { id: 't2', title: '扫码绑定算力设备', content: '点击首页「扫码」或「添加设备」，扫描二维码（支持相册选图或手输领取码）完成归属绑定。' },
+      { id: 't3', title: '实时监控硬件与任务运行', content: '在「设备」页随时查看显卡温度、显存使用率、核心负载、实时功耗、网络峰值与每日任务时长。' },
+      { id: 't4', title: '每日自动结算收益与提现', content: '设备静态收益与推荐动态收益均按人民币（元）每日自动结算入账，绑定收款账户后即可申请提现。' },
     ],
-    gpus: [
-      {
-        name: '显卡设备 #1',
-        sn: 'SN951278313842',
-        temp: 57,
-        vram: 48,
-        load: 86,
-        power: 198,
-        netPeak: 742,
-        cuda: '13.0',
-        region: '连云港***移动',
-      },
-      {
-        name: '显卡设备 #2',
-        sn: 'SN356030838418',
-        temp: 54,
-        vram: 46,
-        load: 84,
-        power: 185,
-        netPeak: 716,
-        cuda: '13.0',
-        region: '连云港***移动',
-      },
-      {
-        name: '显卡设备 #3',
-        sn: 'SN780938248523',
-        temp: 59,
-        vram: 49,
-        load: 89,
-        power: 209,
-        netPeak: 700,
-        cuda: '13.0',
-        region: '连云港***移动',
-      },
-      {
-        name: '显卡设备 #4',
-        sn: 'SN283060722189',
-        temp: 56,
-        vram: 45,
-        load: 83,
-        power: 171,
-        netPeak: 758,
-        cuda: '13.0',
-        region: '连云港***移动',
-      },
-    ],
+    platformAgreement: {
+      title: '用户服务协议与隐私政策',
+      no: 'RJTL-XY-2026-V2',
+      updatedAt: '2026-12-07',
+      content: '本协议由软江图灵算力科技有限公司与使用本平台服务的客户共同缔结，明确账号安全、算力设备托管展示、收益结算规则（含设备静态收益与推荐动态收益，均以人民币元核算）、隐私保护及争议解决条款。管理员可在后台随时修订协议名称、正文内容或上传最新盖章 PDF 文件。',
+    },
     contracts: [
       {
         id: 'c1',
@@ -139,8 +23,7 @@
         signDate: '2026-08-10',
         partyA: '客户主体（软江图灵体验账号 C00001005）',
         partyB: '软江图灵算力科技有限公司',
-        summary:
-          '本协议明确 26 卡 NVIDIA RTX 5090 涡轮算力设备的采购交付、机房恒温托管、电力运维保障及 SLA 在线率承诺（≥ 99.5%）。合约周期 18 期，合同总价 ¥874,120.00，期满支持按 7 折（¥609,700.00）执行设备回收方案。',
+        summary: '本协议明确 26 卡 NVIDIA RTX 5090 涡轮算力设备的采购交付、机房恒温托管、电力运维保障及 SLA 在线率承诺（≥ 99.5%）。合约周期 18 期，合同总价 ¥874,120.00，期满支持按 7 折（¥609,700.00）执行设备回收方案。',
       },
       {
         id: 'c2',
@@ -149,8 +32,7 @@
         signDate: '2026-08-10',
         partyA: '客户主体（软江图灵体验账号 C00001005）',
         partyB: '软江图灵算力运营中心',
-        summary:
-          '乙方负责将甲方算力集群接入国内头部 AI 推理与训练调度平台，按实际任务运行与在线时长每日自动核算收益，每月参考收益 ¥29,759.16，18 期累计参考总收益 ¥535,665.00，客户可通过小程序实时查验显卡负载、显存与功耗曲线。',
+        summary: '乙方负责将甲方算力集群接入国内头部 AI 推理与训练调度平台，按实际任务运行与在线时长每日自动核算收益（元），每月参考收益 ¥29,759.16，18 期累计参考总收益 ¥535,665.00。',
       },
       {
         id: 'c3',
@@ -159,8 +41,7 @@
         signDate: '2026-08-10',
         partyA: '客户主体（C00001005）',
         partyB: '软江图灵供应链中心',
-        summary:
-          '货品明细：NVIDIA RTX 5090 涡轮算力卡 × 26 张；单卡结算价 ¥33,620.00；订单合计 ¥874,120.00；部署机房：连云港智算中心（移动专线）；序列号已全部录入软江图灵资产台账并完成上电验收。',
+        summary: '货品明细：NVIDIA RTX 5090 涡轮算力卡 × 26 张；单卡结算价 ¥33,620.00；订单合计 ¥874,120.00；部署机房：连云港智算中心（移动专线）；序列号已全部录入软江图灵资产台账。',
       },
       {
         id: 'c4',
@@ -169,50 +50,62 @@
         signDate: '2026-08-10',
         partyA: '被保险人：软江图灵托管设备所有权人',
         partyB: '财产保险承保机构',
-        summary:
-          '保障范围覆盖算力服务器与显卡资产在托管机房内的火灾、雷击、电网异常浪涌、水浸及意外损毁风险；保险期限与 18 期托管合约保持一致，出险 48 小时内启动备机顶替与理赔流程。',
+        summary: '保障范围覆盖算力服务器与显卡资产在托管机房内的火灾、雷击、电网异常浪涌、水浸及意外损毁风险；保险期限与 18 期托管合约保持一致。',
       },
-    ],
-    incomeLedger: [
-      { date: '2026-12-06', label: '日结收益 · 26卡运行 19h05m', amount: 991.97, status: '已入账' },
-      { date: '2026-12-05', label: '日结收益 · 26卡运行 21h15m', amount: 1018.42, status: '已入账' },
-      { date: '2026-12-04', label: '日结收益 · 26卡运行 20h40m', amount: 984.65, status: '已入账' },
-      { date: '2026-12-03', label: '日结收益 · 26卡运行 22h10m', amount: 1042.18, status: '已入账' },
-      { date: '2026-12-02', label: '日结收益 · 26卡运行 19h52m', amount: 968.30, status: '已入账' },
     ],
   };
 
-  const COPY_DICT = {
-    yuan: {
-      totalIncomeLabel: '累计收益（元）',
-      earnTabTitle: '收益',
-      withdrawBtn: '提现',
-      incomeStatusTitle: '收益状态',
-      withdrawableLabel: '可提现金额',
-      pendingLabel: '待释放金额',
-      pendingSub: '暂不可提现',
-      deviceDetailTitle: '设备收益明细',
-      mineTotalLabel: '累计收益',
-      mineDetailLabel: '收益明细',
-      withdrawTitle: '提现',
-      withdrawAmtLabel: '提现金额',
-      withdrawConfirm: '确认提现',
-    },
-    points: {
-      totalIncomeLabel: '累计算力积分',
-      earnTabTitle: '积分',
-      withdrawBtn: '兑换',
-      incomeStatusTitle: '积分状态',
-      withdrawableLabel: '可兑换积分',
-      pendingLabel: '待解锁积分',
-      pendingSub: '暂不可兑换',
-      deviceDetailTitle: '设备积分明细',
-      mineTotalLabel: '累计积分',
-      mineDetailLabel: '积分明细',
-      withdrawTitle: '积分兑换',
-      withdrawAmtLabel: '兑换数量',
-      withdrawConfirm: '确认兑换',
-    },
+  function loadCms() {
+    try {
+      const raw = localStorage.getItem(CMS_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(DEFAULT_CMS));
+      const parsed = JSON.parse(raw);
+      return {
+        tutorialTitle: parsed.tutorialTitle || DEFAULT_CMS.tutorialTitle,
+        tutorials: Array.isArray(parsed.tutorials) && parsed.tutorials.length ? parsed.tutorials : DEFAULT_CMS.tutorials,
+        platformAgreement: parsed.platformAgreement || DEFAULT_CMS.platformAgreement,
+        contracts: Array.isArray(parsed.contracts) && parsed.contracts.length ? parsed.contracts : DEFAULT_CMS.contracts,
+      };
+    } catch {
+      return JSON.parse(JSON.stringify(DEFAULT_CMS));
+    }
+  }
+
+  const state = {
+    activeTab: 'home',
+    activeSubpage: null,
+    activeDetailTab: 'specs',
+    searchQuery: '',
+    totalYield: 9039.7,
+    staticYield: 7859.7,
+    dynamicYield: 1180.0,
+    availableYield: 2860.0,
+    pendingYield: 680.0,
+    cms: loadCms(),
+    servers: [
+      { id: 'RJTL-001', name: '算力服务器 #1', online: true, temp: 50, vram: 49, load: 80, power: 181, netPeak: 898, cuda: '13.0', todayTask: '19小时05分', yesterdayTask: '1小时50分', bindDate: '2026-09-27', todayEarn: 4.32 },
+      { id: 'RJTL-002', name: '算力服务器 #2', online: true, temp: 54, vram: 45, load: 82, power: 194, netPeak: 862, cuda: '13.0', todayTask: '18小时42分', yesterdayTask: '21小时15分', bindDate: '2026-09-27', todayEarn: 4.08 },
+      { id: 'RJTL-003', name: '算力服务器 #3', online: true, temp: 59, vram: 49, load: 89, power: 209, netPeak: 700, cuda: '13.0', todayTask: '17小时30分', yesterdayTask: '20小时10分', bindDate: '2026-10-03', todayEarn: 3.76 },
+      { id: 'RJTL-004', name: '算力服务器 #4', online: true, temp: 56, vram: 45, load: 83, power: 171, netPeak: 758, cuda: '13.0', todayTask: '16小时48分', yesterdayTask: '19小时35分', bindDate: '2026-10-12', todayEarn: 3.54 },
+      { id: 'RJTL-005', name: '算力服务器 #5', online: false, temp: 0, vram: 0, load: 0, power: 0, netPeak: 0, cuda: '13.0', todayTask: '0小时00分', yesterdayTask: '12小时20分', bindDate: '2026-10-18', todayEarn: 0 },
+    ],
+    dynamicDailyRows: [
+      { title: '推荐动态收益 · 直推奖励', sub: '受邀客户 C00001018 订单日释放', amount: 78.40, status: '已入账' },
+      { title: '推荐动态收益 · 团队领导奖励', sub: '区代理团队业绩日释放', amount: 44.58, status: '已入账' },
+    ],
+    gpus: [
+      { name: '显卡设备 #1', sn: 'SN951278313842', temp: 57, vram: 48, load: 86, power: 198, netPeak: 742, cuda: '13.0', region: '连云港***移动' },
+      { name: '显卡设备 #2', sn: 'SN356030838418', temp: 54, vram: 46, load: 84, power: 185, netPeak: 716, cuda: '13.0', region: '连云港***移动' },
+      { name: '显卡设备 #3', sn: 'SN780938248523', temp: 59, vram: 49, load: 89, power: 209, netPeak: 700, cuda: '13.0', region: '连云港***移动' },
+      { name: '显卡设备 #4', sn: 'SN283060722189', temp: 56, vram: 45, load: 83, power: 171, netPeak: 758, cuda: '13.0', region: '连云港***移动' },
+    ],
+    incomeLedger: [
+      { date: '2026-12-06', type: 'static', label: '设备静态收益 · 26卡运行 19h05m', amount: 868.99, status: '已入账' },
+      { date: '2026-12-06', type: 'dynamic', label: '推荐动态收益 · 直推与团队奖励', amount: 122.98, status: '已入账' },
+      { date: '2026-12-05', type: 'static', label: '设备静态收益 · 26卡运行 21h15m', amount: 896.20, status: '已入账' },
+      { date: '2026-12-05', type: 'dynamic', label: '推荐动态收益 · 直推与团队奖励', amount: 122.22, status: '已入账' },
+      { date: '2026-12-04', type: 'static', label: '设备静态收益 · 26卡运行 20h40m', amount: 864.15, status: '已入账' },
+    ],
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -235,14 +128,6 @@
     });
   }
 
-  function formatMetricDisplay(num, withPrefix = true) {
-    if (state.copyMode === 'points') {
-      const pts = Math.round(num * 100);
-      return `${pts.toLocaleString('en-US')} 积分`;
-    }
-    return withPrefix ? `¥${formatMoney(num)}` : formatMoney(num);
-  }
-
   function updateSummaryNumbers() {
     const total = state.servers.length;
     const online = state.servers.filter((s) => s.online).length;
@@ -261,31 +146,33 @@
       if (el) el.textContent = String(offline);
     });
 
-    const heroTotal = state.copyMode === 'points'
-      ? Math.round(state.totalYield * 100).toLocaleString('en-US')
-      : formatMoney(state.totalYield);
-
-    if ($('#homeTotalYield')) $('#homeTotalYield').textContent = heroTotal;
-    if ($('#earnTotalVal')) $('#earnTotalVal').textContent = heroTotal;
-    if ($('#earnAvailVal')) $('#earnAvailVal').textContent = formatMetricDisplay(state.availableYield);
-    if ($('#earnPendingVal')) $('#earnPendingVal').textContent = formatMetricDisplay(state.pendingYield);
-    if ($('#mineYieldVal')) $('#mineYieldVal').textContent = formatMetricDisplay(state.totalYield);
-    if ($('.wd-avail')) $('.wd-avail').textContent = formatMetricDisplay(state.availableYield);
+    if ($('#homeTotalYield')) $('#homeTotalYield').textContent = formatMoney(state.totalYield);
+    if ($('#earnTotalVal')) $('#earnTotalVal').textContent = formatMoney(state.totalYield);
+    if ($('#earnStaticVal')) $('#earnStaticVal').textContent = `¥${formatMoney(state.staticYield)}`;
+    if ($('#earnDynamicVal')) $('#earnDynamicVal').textContent = `¥${formatMoney(state.dynamicYield)}`;
+    if ($('#earnAvailVal')) $('#earnAvailVal').textContent = `¥${formatMoney(state.availableYield)}`;
+    if ($('#earnPendingVal')) $('#earnPendingVal').textContent = `¥${formatMoney(state.pendingYield)}`;
+    if ($('#mineYieldVal')) $('#mineYieldVal').textContent = `¥${formatMoney(state.totalYield)}`;
+    if ($('.wd-avail')) $('.wd-avail').textContent = `¥${formatMoney(state.availableYield)}`;
   }
 
-  function applyCopyMode() {
-    const dict = COPY_DICT[state.copyMode];
-    $$('[data-copy-key]').forEach((el) => {
-      const key = el.dataset.copyKey;
-      if (dict[key]) el.textContent = dict[key];
-    });
-    const modeBtn = $('#copyModeBtn');
-    if (modeBtn) {
-      modeBtn.textContent = state.copyMode === 'yuan' ? '收益（元）版' : '积分（合规）版';
-    }
-    updateSummaryNumbers();
-    renderEarningsList();
-    if (state.activeSubpage === 'deviceDetail') renderDetailTab();
+  function renderTutorials() {
+    const host = $('#tutorialListHost');
+    if (!host) return;
+    const titleEl = $('#page-tutorial .wx-nav-title');
+    if (titleEl) titleEl.textContent = state.cms.tutorialTitle || '新人教程';
+    const privEl = $('#setPrivTitle');
+    if (privEl) privEl.textContent = state.cms.platformAgreement?.title || '用户服务协议与隐私政策';
+
+    host.innerHTML = state.cms.tutorials
+      .map(
+        (t, idx) => `
+      <div class="card tut-card">
+        <span class="tut-num">${String(idx + 1).padStart(2, '0')}</span>
+        <div><strong>${t.title}</strong><p>${t.content}</p></div>
+      </div>`
+      )
+      .join('');
   }
 
   function renderDeviceCards() {
@@ -362,26 +249,41 @@
   function renderEarningsList() {
     const el = $('#earnDeviceList');
     if (!el) return;
-    el.innerHTML = state.servers
+
+    const dynHtml = state.dynamicDailyRows
+      .map(
+        (d) => `
+      <div class="inc-row" data-open-inc="dynamic">
+        <div class="inc-left">
+          <div class="inc-name">${d.title}<span class="inc-tag dynamic">动态</span></div>
+          <div class="inc-code">${d.sub}</div>
+        </div>
+        <div class="inc-right">
+          <div class="inc-amt">+¥${d.amount.toFixed(2)}</div>
+          <div class="inc-st">${d.status}</div>
+        </div>
+      </div>`
+      )
+      .join('');
+
+    const staticHtml = state.servers
       .map((s) => {
         const hasEarn = s.todayEarn > 0;
-        const amtText = state.copyMode === 'points'
-          ? (hasEarn ? `+${Math.round(s.todayEarn * 100)} 积分` : '0 积分')
-          : (hasEarn ? `+¥${s.todayEarn.toFixed(2)}` : '¥0.00');
-        const stText = hasEarn ? '已入账' : (state.copyMode === 'points' ? '暂无积分' : '暂无收益');
         return `
         <div class="inc-row" data-open-inc="${s.id}">
           <div class="inc-left">
-            <div class="inc-name">${s.name}</div>
+            <div class="inc-name">${s.name}<span class="inc-tag static">静态</span></div>
             <div class="inc-code">${s.id}</div>
           </div>
           <div class="inc-right">
-            <div class="inc-amt ${hasEarn ? '' : 'zero'}">${amtText}</div>
-            <div class="inc-st">${stText}</div>
+            <div class="inc-amt ${hasEarn ? '' : 'zero'}">${hasEarn ? `+¥${s.todayEarn.toFixed(2)}` : '¥0.00'}</div>
+            <div class="inc-st">${hasEarn ? '已入账' : '暂无收益'}</div>
           </div>
         </div>`;
       })
       .join('');
+
+    el.innerHTML = staticHtml + dynHtml;
 
     $$('[data-open-inc]', el).forEach((row) => {
       row.addEventListener('click', () => openSubpage('deviceDetail', 'income'));
@@ -454,7 +356,7 @@
         })
         .join('');
     } else if (state.activeDetailTab === 'contracts') {
-      container.innerHTML = state.contracts
+      container.innerHTML = state.cms.contracts
         .map(
           (c) => `
           <button class="pdf-card" data-contract="${c.id}" type="button">
@@ -475,22 +377,19 @@
       container.innerHTML = `
         <div class="card income-list-card">
           ${state.incomeLedger
-            .map((item) => {
-              const val = state.copyMode === 'points'
-                ? `+${Math.round(item.amount * 100).toLocaleString('en-US')} 积分`
-                : `+¥${item.amount.toFixed(2)}`;
-              return `
+            .map(
+              (item) => `
               <div class="inc-row">
                 <div class="inc-left">
-                  <div class="inc-name">${item.date}</div>
+                  <div class="inc-name">${item.date}<span class="inc-tag ${item.type}">${item.type === 'static' ? '静态收益' : '推荐动态'}</span></div>
                   <div class="inc-code">${item.label}</div>
                 </div>
                 <div class="inc-right">
-                  <div class="inc-amt">${val}</div>
+                  <div class="inc-amt">+¥${item.amount.toFixed(2)}</div>
                   <div class="inc-st">${item.status}</div>
                 </div>
-              </div>`;
-            })
+              </div>`
+            )
             .join('')}
         </div>`;
     }
@@ -500,15 +399,28 @@
   }
 
   function openPdfModal(contractId) {
-    const c = state.contracts.find((item) => item.id === contractId);
+    if (contractId === '__platform__') {
+      const a = state.cms.platformAgreement;
+      $('#pdfModalTitle').textContent = a.title;
+      $('#pdfModalBody').innerHTML = `
+        <div class="pdf-meta-line"><span>协议编号</span><b>${a.no || 'RJTL-XY-2026'}</b></div>
+        <div class="pdf-meta-line"><span>更新时间</span><b>${a.updatedAt || '2026-12-07'}</b></div>
+        <p class="pdf-clause">${a.content}</p>
+        <span class="pdf-seal">后台可随时自定义名称与内容</span>
+      `;
+      $('#pdfModal').classList.add('open');
+      return;
+    }
+
+    const c = state.cms.contracts.find((item) => item.id === contractId);
     if (!c) return;
     $('#pdfModalTitle').textContent = c.title;
     $('#pdfModalBody').innerHTML = `
-      <div class="pdf-meta-line"><span>文件编号</span><b>${c.no}</b></div>
-      <div class="pdf-meta-line"><span>签署日期</span><b>${c.signDate}</b></div>
-      <div class="pdf-meta-line"><span>甲方</span><b>${c.partyA}</b></div>
-      <div class="pdf-meta-line"><span>乙方</span><b>${c.partyB}</b></div>
-      <p class="pdf-clause">${c.summary}</p>
+      <div class="pdf-meta-line"><span>文件编号</span><b>${c.no || '已归档'}</b></div>
+      <div class="pdf-meta-line"><span>签署日期</span><b>${c.signDate || '2026-08-10'}</b></div>
+      <div class="pdf-meta-line"><span>甲方</span><b>${c.partyA || '客户主体'}</b></div>
+      <div class="pdf-meta-line"><span>乙方</span><b>${c.partyB || '软江图灵算力科技有限公司'}</b></div>
+      <p class="pdf-clause">${c.summary || 'PDF 电子合同正文已存证，支持在后台随时修改协议名称、正文或替换 PDF 附件。'}</p>
       <span class="pdf-seal">电子签章已校验 · 有效存证</span>
     `;
     $('#pdfModal').classList.add('open');
@@ -540,6 +452,9 @@
       renderDetailTab();
     } else if (pageName === 'deviceDetail') {
       renderDetailTab();
+    } else if (pageName === 'tutorial') {
+      state.cms = loadCms();
+      renderTutorials();
     }
     target.classList.add('open');
     syncSidebarHighlight();
@@ -578,7 +493,6 @@
     });
   }
 
-  // Smooth real-time GPU telemetry fluctuation (matching IMG_9841.MP4)
   function clamp(val, min, max) {
     return Math.max(min, Math.min(max, val));
   }
@@ -643,27 +557,11 @@
   }
 
   function initEvents() {
-    // Bottom tab bar
-    $$('.ftab').forEach((btn) => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-    });
+    $$('.ftab').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    $$('[data-switch-tab]').forEach((el) => el.addEventListener('click', () => switchTab(el.dataset.switchTab)));
+    $$('[data-open]').forEach((el) => el.addEventListener('click', () => openSubpage(el.dataset.open, el.dataset.detailTab)));
+    $$('[data-back]').forEach((btn) => btn.addEventListener('click', closeSubpages));
 
-    // Switch tab triggers inside cards
-    $$('[data-switch-tab]').forEach((el) => {
-      el.addEventListener('click', () => switchTab(el.dataset.switchTab));
-    });
-
-    // Open subpage triggers
-    $$('[data-open]').forEach((el) => {
-      el.addEventListener('click', () => openSubpage(el.dataset.open, el.dataset.detailTab));
-    });
-
-    // Back buttons
-    $$('[data-back]').forEach((btn) => {
-      btn.addEventListener('click', closeSubpages);
-    });
-
-    // Detail 3-tab bar
     $$('.dtab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.activeDetailTab = btn.dataset.dtab;
@@ -671,26 +569,14 @@
       });
     });
 
-    // Desktop sidebar jumps
     $$('.sb-pill').forEach((pill) => {
       pill.addEventListener('click', () => {
         const parts = pill.dataset.jump.split(':');
-        if (parts[0] === 'tab') {
-          switchTab(parts[1]);
-        } else if (parts[0] === 'page') {
-          openSubpage(parts[1], parts[2]);
-        }
+        if (parts[0] === 'tab') switchTab(parts[1]);
+        else if (parts[0] === 'page') openSubpage(parts[1], parts[2]);
       });
     });
 
-    // Copy mode toggle
-    $('#copyModeBtn')?.addEventListener('click', () => {
-      state.copyMode = state.copyMode === 'yuan' ? 'points' : 'yuan';
-      applyCopyMode();
-      showToast(state.copyMode === 'yuan' ? '已切换：收益（元）版' : '已切换：积分（合规）版');
-    });
-
-    // Home search
     $('#homeSearchInput')?.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         state.searchQuery = e.target.value;
@@ -699,7 +585,6 @@
       }
     });
 
-    // Add device flow
     const fillDemo = () => {
       const nextIdx = String(state.servers.length + 1).padStart(3, '0');
       $('#bindTokenIn').value = `RJTL-${nextIdx}`;
@@ -709,10 +594,7 @@
     $('#fillDemoTokenBtn')?.addEventListener('click', fillDemo);
     $('#confirmBindBtn')?.addEventListener('click', () => {
       const code = ($('#bindTokenIn').value || '').trim().toUpperCase();
-      if (!code) {
-        showToast('请先扫码或输入设备领取码');
-        return;
-      }
+      if (!code) return showToast('请先扫码或输入设备领取码');
       const num = state.servers.length + 1;
       state.servers.unshift({
         id: code,
@@ -737,7 +619,6 @@
       setTimeout(() => switchTab('devices'), 550);
     });
 
-    // Withdraw calculator
     const updateWdCalc = () => {
       const val = Math.max(0, Number($('#wdAmountIn').value) || 0);
       const fee = val * 0.005;
@@ -753,35 +634,29 @@
     });
     $('#wdSubmitBtn')?.addEventListener('click', () => {
       const val = Number($('#wdAmountIn').value) || 0;
-      if (val <= 0 || val > state.availableYield) {
-        showToast('请输入有效金额');
-        return;
-      }
+      if (val <= 0 || val > state.availableYield) return showToast('请输入有效提现金额');
       state.availableYield = Number((state.availableYield - val).toFixed(2));
       $('#wdAmountIn').value = '';
       updateWdCalc();
       updateSummaryNumbers();
-      showToast(state.copyMode === 'points' ? '积分兑换申请已提交' : '提现申请已提交，预计 T+1 到账');
+      showToast('提现申请已提交，预计 T+1 到账');
       setTimeout(closeSubpages, 600);
     });
 
-    // Payout form
     $('#savePayBtn')?.addEventListener('click', () => {
       showToast('收款账户信息已保存');
       setTimeout(closeSubpages, 500);
     });
 
-    // Mine / Settings quick feedback
-    $('#mineEditBtn')?.addEventListener('click', () => showToast('当前为体验账号，支持修改头像与昵称'));
-    $('#exitDemoBtn')?.addEventListener('click', () => showToast('演示模式：已重置体验状态'));
+    $('#mineEditBtn')?.addEventListener('click', () => showToast('支持修改头像与昵称'));
+    $('#exitDemoBtn')?.addEventListener('click', () => showToast('已重置体验状态'));
     $('#setSecBtn')?.addEventListener('click', () => showToast('手机号与微信已绑定认证'));
     $('#setCacheBtn')?.addEventListener('click', () => {
       $('#cacheVal').textContent = '0.0MB';
       showToast('缓存已清理');
     });
-    $('#setPrivBtn')?.addEventListener('click', () => openPdfModal('c1'));
+    $('#setPrivBtn')?.addEventListener('click', () => openPdfModal('__platform__'));
 
-    // PDF modal
     $('#closePdfModal')?.addEventListener('click', closePdfModal);
     $('#pdfModal')?.addEventListener('click', (e) => {
       if (e.target === $('#pdfModal')) closePdfModal();
@@ -791,39 +666,40 @@
       closePdfModal();
     });
 
+    // Listen for live updates from admin-design.html in another tab!
+    window.addEventListener('storage', (e) => {
+      if (e.key === CMS_KEY) {
+        state.cms = loadCms();
+        renderTutorials();
+        if (state.activeSubpage === 'deviceDetail') renderDetailTab();
+      }
+    });
+
     bindCopyButtons(document);
   }
 
-  // URL hash support for direct screenshot / preview deep links
   function applyInitialRoute() {
     const params = new URLSearchParams(window.location.search);
     const screen = params.get('screen');
     if (screen === 'devices') switchTab('devices');
     else if (screen === 'earnings') switchTab('earnings');
     else if (screen === 'mine') switchTab('mine');
+    else if (screen === 'tutorial') openSubpage('tutorial');
     else if (screen === 'detail-specs') openSubpage('deviceDetail', 'specs');
     else if (screen === 'detail-contracts') openSubpage('deviceDetail', 'contracts');
     else if (screen === 'detail-income') openSubpage('deviceDetail', 'income');
   }
 
-  // Expose helper for programmatic screenshot capture
-  window.__rjtlDesign = {
-    switchTab,
-    openSubpage,
-    setCopyMode: (m) => {
-      state.copyMode = m;
-      applyCopyMode();
-    },
-  };
+  window.__rjtlDesign = { switchTab, openSubpage };
 
   updateSummaryNumbers();
+  renderTutorials();
   renderDeviceCards();
   renderEarningsList();
   renderDetailTab();
   initEvents();
   applyInitialRoute();
 
-  // Live telemetry loop (unless ?static=1 is passed for deterministic captures)
   if (!new URLSearchParams(window.location.search).has('static')) {
     setInterval(tickTelemetry, 2200);
   }

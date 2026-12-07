@@ -34,7 +34,7 @@
         <button class="sb-pill" data-jump="page:deviceDetail:income">设备详情 · 收益明细</button>
         <button class="sb-pill" data-jump="page:addDevice">扫码 / 添加设备</button>
         <button class="sb-pill" data-jump="page:tutorial">新人教程</button>
-        <button class="sb-pill" data-jump="page:withdraw">提现 / 积分兑换</button>
+        <button class="sb-pill" data-jump="page:withdraw">提现</button>
         <button class="sb-pill" data-jump="page:payout">收款账户</button>
         <button class="sb-pill" data-jump="page:invite">邀请好友</button>
         <button class="sb-pill" data-jump="page:settings">设置</button>
@@ -42,10 +42,10 @@
 
       <div class="sb-mode-card">
         <div class="sb-mode-head">
-          <span>文案口径预览</span>
-          <button class="mode-switch-btn" id="copyModeBtn">收益（元）版</button>
+          <span>定稿业务口径</span>
+          <span class="mode-badge-yuan">纯金额（元）</span>
         </div>
-        <p class="sb-mode-desc">支持一键切换「客户直觉版（收益/提现）」与「小程序合规版（积分/兑换）」对比效果。</p>
+        <p class="sb-mode-desc">客户收益统一以人民币（元）展示，由「设备静态收益 + 推荐动态收益」组成，已取消积分与 100:1 兑换规则；教程与协议支持后台自定义名称与内容。</p>
       </div>
     </aside>
 
@@ -237,24 +237,28 @@
               <div class="eh-top">
                 <div class="eh-lbl">
                   <svg class="ic-16 blue" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="5" width="20" height="14" rx="3"/><circle cx="17" cy="12" r="1.5" fill="#fff"/></svg>
-                  <span data-copy-key="totalIncomeLabel">累计收益（元）</span>
+                  <span>累计收益（元）</span>
                 </div>
-                <span class="sample-pill">示例数据</span>
               </div>
               <div class="eh-mid">
                 <div class="eh-num" id="earnTotalVal">9,039.70</div>
-                <button class="btn-blue-pill" data-open="withdraw" data-copy-key="withdrawBtn">提现</button>
+                <button class="btn-blue-pill" data-open="withdraw">提现</button>
+              </div>
+              <div class="eh-split-row">
+                <div class="eh-split-item"><span>设备静态收益</span><strong id="earnStaticVal">¥7,859.70</strong></div>
+                <span class="eh-split-sep"></span>
+                <div class="eh-split-item"><span>推荐动态收益</span><strong id="earnDynamicVal">¥1,180.00</strong></div>
               </div>
             </div>
 
-            <div class="sec-title" data-copy-key="incomeStatusTitle">收益状态</div>
+            <div class="sec-title">收益状态</div>
             <div class="card earn-status-card">
               <div class="es-col">
                 <span class="es-ico soft-blue">
                   <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="18" height="12" rx="2.5"/><circle cx="16.5" cy="12" r="1.3" fill="#fff"/></svg>
                 </span>
                 <div>
-                  <div class="es-lbl" data-copy-key="withdrawableLabel">可提现金额</div>
+                  <div class="es-lbl">可提现金额</div>
                   <div class="es-val" id="earnAvailVal">¥2,860.00</div>
                 </div>
               </div>
@@ -264,16 +268,15 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 1.5"/></svg>
                 </span>
                 <div>
-                  <div class="es-lbl" data-copy-key="pendingLabel">待释放金额</div>
+                  <div class="es-lbl">待释放金额</div>
                   <div class="es-val" id="earnPendingVal">¥680.00</div>
-                  <div class="es-sub" data-copy-key="pendingSub">暂不可提现</div>
                 </div>
               </div>
             </div>
 
             <div class="sec-row">
               <div>
-                <div class="sec-title" style="margin:0" data-copy-key="deviceDetailTitle">设备收益明细</div>
+                <div class="sec-title" style="margin:0">收益明细（静态 + 动态）</div>
                 <div class="sec-date">12月6日</div>
               </div>
               <button class="link-muted" data-open="deviceDetail" data-detail-tab="income">查看全部 ›</button>
@@ -492,24 +495,7 @@
           <h1 class="wx-nav-title">新人教程</h1>
           <div class="wx-capsule"><span class="wx-dots">•••</span><span class="wx-sep"></span><span class="wx-target">◎</span></div>
         </header>
-        <div class="page-body">
-          <div class="card tut-card">
-            <span class="tut-num">01</span>
-            <div><strong>选购并签署算力托管协议</strong><p>联系软江图灵销售完成算力设备采购与托管协议签署，获取专属订单号与设备领取码。</p></div>
-          </div>
-          <div class="card tut-card">
-            <span class="tut-num">02</span>
-            <div><strong>扫码绑定算力设备</strong><p>点击首页「扫码」或「添加设备」，扫描二维码（支持相册选图或手输领取码）完成归属绑定。</p></div>
-          </div>
-          <div class="card tut-card">
-            <span class="tut-num">03</span>
-            <div><strong>实时监控硬件与任务运行</strong><p>在「设备」页随时查看显卡温度、显存使用率、核心负载、实时功耗、网络峰值与每日任务时长。</p></div>
-          </div>
-          <div class="card tut-card">
-            <span class="tut-num">04</span>
-            <div><strong>每日自动结算与提现</strong><p>设备收益按日自动结算入账，在「我的 → 收款账户」认证后即可在「收益」页申请提现。</p></div>
-          </div>
-        </div>
+        <div class="page-body" id="tutorialListHost"></div>
       </section>
 
       <!-- ==================== SUBPAGE: 提现 / 积分兑换 ==================== -->
@@ -593,7 +579,7 @@
           <div class="card mine-menu-card" style="margin-top:0">
             <button class="mm-row" id="setSecBtn"><span class="mm-lbl">账号与安全</span><span class="mm-arr">›</span></button>
             <button class="mm-row" id="setCacheBtn"><span class="mm-lbl">清除缓存</span><span class="muted-sm" id="cacheVal">1.0MB</span><span class="mm-arr">›</span></button>
-            <button class="mm-row" id="setPrivBtn"><span class="mm-lbl">用户协议与隐私政策</span><span class="mm-arr">›</span></button>
+            <button class="mm-row" id="setPrivBtn"><span class="mm-lbl" id="setPrivTitle">用户协议与隐私政策</span><span class="mm-arr">›</span></button>
             <div class="mm-row"><span class="mm-lbl">当前版本</span><span class="muted-sm">软江图灵 V2.0</span></div>
           </div>
         </div>

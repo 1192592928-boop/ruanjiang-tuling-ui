@@ -60,6 +60,12 @@
           <span>客户档案与晋升</span>
         </button>
 
+        <button class="nav-item" data-view="content" data-roles="all,sales">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="16" y2="11"/></svg>
+          <span>教程与协议管理</span>
+          <em class="nav-tag new">可自定义</em>
+        </button>
+
         <div class="nav-group-lbl">高级配置与审计</div>
         <button class="nav-item" data-view="governance" data-roles="all,finance">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -157,7 +163,7 @@
               </div>
               <div class="kpi-val">¥1,024.80</div>
               <div class="kpi-foot">
-                <span>约 102,480 积分（静态 88% · 奖励 12%）</span>
+                <span>静态收益 ¥901.82 · 推荐动态 ¥122.98</span>
                 <button class="link-btn" data-goto="governance">规则 ›</button>
               </div>
             </article>
@@ -185,7 +191,7 @@
                 </div>
                 <div class="seg-group" id="trendToggle">
                   <button class="seg-btn active" data-trend="sales">销售额（元）</button>
-                  <button class="seg-btn" data-trend="points">发放积分</button>
+                  <button class="seg-btn" data-trend="earnings">发放收益（元）</button>
                 </div>
               </div>
               <div class="chart-area" id="trendChart"></div>
@@ -236,7 +242,7 @@
             <!-- Recent Withdrawals -->
             <article class="card">
               <div class="card-head">
-                <h2>最近提现 / 兑换申请</h2>
+                <h2>最近提现申请</h2>
                 <button class="link-btn" data-goto="finance">进入财务队列 ›</button>
               </div>
               <div class="table-wrap" id="dashRecentOrders"></div>
@@ -426,7 +432,7 @@
               <article class="card">
                 <div class="card-head">
                   <h2>平台采集故障记录</h2>
-                  <span class="pill-soft amber">保障断网期间客户不丢积分</span>
+                  <span class="pill-soft amber">保障断网期间客户不丢收益</span>
                 </div>
                 <div class="table-wrap" id="incidentTableWrap"></div>
               </article>
@@ -453,7 +459,7 @@
               <p class="view-sub">对应客户端「收益 → 提现」与「我的 → 收款账户」，保留全链路收款脱敏查验、领取核对、回单留痕与驳回公开补正说明</p>
             </div>
             <div class="subtabs" data-subtab-group="finance">
-              <button class="subtab active" data-subtab="redemptions">提现 / 兑换打款队列</button>
+              <button class="subtab active" data-subtab="redemptions">提现打款队列</button>
               <button class="subtab" data-subtab="payouts">收款资料核验队列</button>
             </div>
           </div>
@@ -469,7 +475,7 @@
                   <button class="seg-btn" data-st="paid">已完成</button>
                   <button class="seg-btn" data-st="rejected">已驳回</button>
                 </div>
-                <span class="card-sub">汇率口径：100 积分 ＝ ¥1.00</span>
+                <span class="card-sub">结算口径：纯人民币金额（元），已取消积分换算</span>
               </div>
               <div class="table-wrap" id="financeRedemptionsTable"></div>
             </div>
@@ -526,6 +532,77 @@
           </div>
         </section>
 
+        <!-- ==================== VIEW 5B: 教程与协议管理（客户自主可改名/可编辑/可传 PDF） ==================== -->
+        <section class="view-section" id="view-content">
+          <div class="view-head">
+            <div>
+              <h1>新人教程与协议内容管理</h1>
+              <p class="view-sub">支持客户自主修改教程名称、步骤正文、平台协议及合同名称/内容/PDF 文件，保存后实时同步到客户端预览</p>
+            </div>
+            <div class="subtabs" data-subtab-group="content">
+              <button class="subtab active" data-subtab="tutorials">新人教程配置</button>
+              <button class="subtab" data-subtab="agreements">平台协议与合同模板</button>
+            </div>
+          </div>
+
+          <div class="subpanel active" id="sub-content-tutorials">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>客户端「新人教程」自主编辑</h2>
+                  <span class="card-sub">可自定义页面标题、每一条步骤名称与详细说明，支持新增或删除步骤</span>
+                </div>
+                <div class="inline-row">
+                  <button class="btn-soft-blue sm" id="addTutStepBtn" type="button">+ 新增教程步骤</button>
+                  <button class="btn-primary sm" id="saveTutBtn" type="button">保存并同步客户端</button>
+                </div>
+              </div>
+              <div class="field" style="max-width:360px;margin-bottom:14px">
+                <label>教程页面显示名称（客户端顶部标题）</label>
+                <input type="text" id="cmsTutTitle" value="新人教程" />
+              </div>
+              <div id="cmsTutList" class="form-stack"></div>
+            </div>
+          </div>
+
+          <div class="subpanel" id="sub-content-agreements">
+            <div class="dash-bot-grid">
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>平台通用协议（设置页入口）</h2>
+                    <span class="card-sub">可自定义协议显示名称、编辑正文或上传 PDF 附件</span>
+                  </div>
+                  <button class="btn-primary sm" id="savePlatformAgrBtn" type="button">保存协议</button>
+                </div>
+                <div class="form-stack">
+                  <div class="field"><label>协议显示名称</label><input type="text" id="cmsAgrTitle" /></div>
+                  <div class="field"><label>协议编号 / 版本号</label><input type="text" id="cmsAgrNo" /></div>
+                  <div class="field"><label>协议正文内容（支持直接编辑）</label><textarea id="cmsAgrBody" rows="6"></textarea></div>
+                  <div class="inline-row">
+                    <button class="btn-soft-blue sm" id="uploadPlatformPdfBtn" type="button">上传/替换 PDF 盖章件</button>
+                    <span class="card-sub" id="platformPdfHint">当前：在线正文 + 电子签章预览</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <h2>订单托管协议清单（可改名 / 增删 / 传 PDF）</h2>
+                    <span class="card-sub">直接同步到客户端「设备详情 → 合同协议」卡片列表</span>
+                  </div>
+                  <div class="inline-row">
+                    <button class="btn-soft-blue sm" id="addContractTplBtn" type="button">+ 新增协议项</button>
+                    <button class="btn-primary sm" id="saveContractsBtn" type="button">保存同步</button>
+                  </div>
+                </div>
+                <div id="cmsContractList" class="form-stack"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
         <!-- ==================== VIEW 6: 规则 · 权益 · 报表审计 ==================== -->
         <section class="view-section" id="view-governance">
           <div class="view-head">
@@ -546,10 +623,10 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2>当前生效规则版本：v2026.10.01</h2>
-                  <span class="card-sub">支持静/动态倍率、直推、区代、市代、最低提现额配置与定时发布前逐人试算（含区市平级草稿）</span>
+                  <h2>当前生效收益分配规则：v2026.10.01</h2>
+                  <span class="card-sub">统一以人民币金额（元）核算设备静态收益与推荐动态收益（直推 / 区代 / 市代），支持定时发布前逐人试算</span>
                 </div>
-                <span class="pill-soft teal">100 积分 ＝ 1 元</span>
+                <span class="pill-soft teal">纯金额核算（元）</span>
               </div>
 
               <div class="rule-cards-4">
@@ -559,19 +636,19 @@
                   <div class="field"><label>发放期限（天）</label><input type="number" id="rStaticDays" value="540" /></div>
                 </div>
                 <div class="rule-box">
-                  <div class="rb-head"><strong>直推销售奖励</strong><span class="pill-soft teal">已启用</span></div>
+                  <div class="rb-head"><strong>推荐动态 · 直推奖励</strong><span class="pill-soft teal">已启用</span></div>
                   <div class="field"><label>直推奖率（%）</label><input type="text" id="rDirectRate" value="8.0" /></div>
                   <div class="field"><label>释放期限（天）</label><input type="number" id="rDirectDays" value="180" /></div>
                 </div>
                 <div class="rule-box">
-                  <div class="rb-head"><strong>区代理领导奖励</strong><span class="pill-soft teal">已启用</span></div>
+                  <div class="rb-head"><strong>推荐动态 · 区代理</strong><span class="pill-soft teal">已启用</span></div>
                   <div class="field"><label>区代奖率（%）</label><input type="text" id="rDistRate" value="4.0" /></div>
                   <div class="field"><label>释放期限（天）</label><input type="number" id="rDistDays" value="180" /></div>
                 </div>
                 <div class="rule-box">
-                  <div class="rb-head"><strong>市代理 & 兑换门槛</strong><span class="pill-soft blue">配置中</span></div>
+                  <div class="rb-head"><strong>市代理 & 提现门槛</strong><span class="pill-soft blue">配置中</span></div>
                   <div class="field"><label>市代奖率（%）</label><input type="text" id="rCityRate" value="6.0" /></div>
-                  <div class="field"><label>最低提现/兑换额（元）</label><input type="number" id="rMinWithdraw" value="100" /></div>
+                  <div class="field"><label>最低提现金额（元）</label><input type="number" id="rMinWithdraw" value="100" /></div>
                 </div>
               </div>
 
@@ -642,10 +719,10 @@
                 <h2>业务报表查询与 CSV 导出</h2>
                 <div class="inline-row">
                   <select id="reportKindSelect" class="select-sm">
-                    <option value="daily">积分日报</option>
+                    <option value="daily">收益日报（静态+动态）</option>
                     <option value="sales">销售报表</option>
-                    <option value="rewards">销售与领导奖励</option>
-                    <option value="redemptions">提现 / 兑换记录</option>
+                    <option value="rewards">推荐动态收益明细</option>
+                    <option value="redemptions">提现打款记录</option>
                   </select>
                   <input type="date" value="2026-12-01" class="input-sm" />
                   <input type="date" value="2026-12-07" class="input-sm" />
