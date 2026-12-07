@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>软江图灵 · 业务管理后台高保真交互设计稿</title>
+  <link rel="icon" type="image/png" href="./assets/logo-sm.png" />
+  <link rel="stylesheet" href="./admin-design.css" />
+</head>
+<body>
+  <div class="admin-app">
+    <!-- ==================== LEFT SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sb-brand">
+        <img src="./assets/logo-sm.png" alt="软江图灵" class="sb-logo" />
+        <div>
+          <div class="sb-title">软江图灵</div>
+          <div class="sb-sub">算力托管业务管理后台</div>
+        </div>
+      </div>
+
+      <div class="sb-role-box">
+        <label class="sb-role-lbl" for="roleSwitcher">角色视角预览（权限精简）</label>
+        <select id="roleSwitcher" class="sb-role-select">
+          <option value="all">超级管理员（全功能）</option>
+          <option value="sales">销售顾问（售机 / 合同 / 客户）</option>
+          <option value="finance">财务专员（打款 / 收款审核 / 报表）</option>
+          <option value="ops">运维工程师（GPU 监控 / 故障）</option>
+        </select>
+      </div>
+
+      <nav class="sb-nav" id="sbNav" aria-label="后台业务导航">
+        <div class="nav-group-lbl">日常工作台</div>
+        <button class="nav-item active" data-view="dashboard" data-roles="all,sales,finance,ops">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>经营工作台</span>
+          <em class="nav-badge blue" id="badgeTodos">5</em>
+        </button>
+
+        <button class="nav-item" data-view="sales" data-roles="all,sales">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>售机与订单合同</span>
+          <em class="nav-tag new">对齐前端</em>
+        </button>
+
+        <button class="nav-item" data-view="devices" data-roles="all,ops">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="7" rx="2"/><rect x="2" y="13" width="20" height="7" rx="2"/><circle cx="6" cy="7.5" r="1" fill="currentColor"/><circle cx="6" cy="16.5" r="1" fill="currentColor"/></svg>
+          <span>设备监控与运维</span>
+          <em class="nav-dot live"></em>
+        </button>
+
+        <button class="nav-item" data-view="finance" data-roles="all,finance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>财务审核与打款</span>
+          <em class="nav-badge amber" id="badgeFinance">3</em>
+        </button>
+
+        <button class="nav-item" data-view="customers" data-roles="all,sales,finance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 20c0-3.5 3.1-6 7-6s7 2.5 7 6"/><path d="M17 11a3 3 0 1 0 0-6M22 20c0-2.5-1.8-4.5-4.2-5.2"/></svg>
+          <span>客户档案与晋升</span>
+        </button>
+
+        <div class="nav-group-lbl">高级配置与审计</div>
+        <button class="nav-item" data-view="governance" data-roles="all,finance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>规则 · 权益 · 报表审计</span>
+        </button>
+      </nav>
+
+      <div class="sb-footer">
+        <a class="client-link-card" href="./client-design.html" target="_blank" rel="noopener">
+          <div class="clc-top">
+            <strong>联动查看客户端设计稿</strong>
+            <span>↗</span>
+          </div>
+          <p>对比后台录入的 GPU 数据、订单收益与 PDF 合同在客户端的实时呈现</p>
+        </a>
+        <div class="operator-card">
+          <span class="op-avatar">管</span>
+          <div class="op-info">
+            <strong id="opName">张经理</strong>
+            <span id="opRoleDesc">超级管理员 · 全部权限</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="main-wrap">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="tb-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="打开导航">☰</button>
+          <div class="global-search">
+            <select id="globalSearchKind">
+              <option value="phone">手机号</option>
+              <option value="order">订单号</option>
+              <option value="device">设备编号 / SN</option>
+              <option value="customer">客户 ID</option>
+            </select>
+            <input type="search" id="globalSearchInput" placeholder="输入手机号、订单号或设备编号（如 RJTL-001）快速定位..." />
+            <button class="btn-primary sm" id="globalSearchBtn" type="button">查询</button>
+          </div>
+        </div>
+        <div class="tb-right">
+          <span class="pill-live"><i></i> GPU 遥测实时同步中</span>
+          <span class="tb-date">2026-12-07 · 北京时间</span>
+          <button class="btn-soft-blue sm" id="quickSaleBtn" type="button">+ 快速登记售机</button>
+        </div>
+      </header>
+
+      <!-- Workspace Views -->
+      <main class="workspace-body" id="workspaceBody">
+
+        <!-- ==================== VIEW 1: 经营工作台 ==================== -->
+        <section class="view-section active" id="view-dashboard">
+          <div class="view-head">
+            <div>
+              <h1>经营工作台</h1>
+              <p class="view-sub">一屏掌握今日售机成交、全网算力在线率、收益结算与待办审核任务</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn-ghost" id="refreshDashBtn" type="button">刷新数据</button>
+              <button class="btn-primary" data-goto="sales" type="button">登记售机与合同</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid-4">
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span>今日销售额</span>
+                <span class="kpi-ico soft-blue">¥</span>
+              </div>
+              <div class="kpi-val">¥874,120.00</div>
+              <div class="kpi-foot">
+                <span>成交 1 笔（26 卡 RTX 5090）</span>
+                <button class="link-btn" data-goto="sales">明细 ›</button>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span>当前设备在线率</span>
+                <span class="kpi-ico soft-teal">●</span>
+              </div>
+              <div class="kpi-val teal" id="dashOnlineRate">80.0%</div>
+              <div class="kpi-foot">
+                <span id="dashOnlineSub">在线 4 台 / 总绑定 5 台</span>
+                <button class="link-btn" data-goto="devices">实时监控 ›</button>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span>今日预计发放收益</span>
+                <span class="kpi-ico soft-purple">✦</span>
+              </div>
+              <div class="kpi-val">¥1,024.80</div>
+              <div class="kpi-foot">
+                <span>约 102,480 积分（静态 88% · 奖励 12%）</span>
+                <button class="link-btn" data-goto="governance">规则 ›</button>
+              </div>
+            </article>
+
+            <article class="kpi-card">
+              <div class="kpi-top">
+                <span>待审核 / 待打款</span>
+                <span class="kpi-ico soft-amber">!</span>
+              </div>
+              <div class="kpi-val amber" id="dashPendingPay">¥3,540.00</div>
+              <div class="kpi-foot">
+                <span id="dashPendingSub">3 笔待处理 · 1 份收款待核验</span>
+                <button class="link-btn" data-goto="finance">立即处理 ›</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="dash-mid-grid">
+            <!-- 7-day trend chart -->
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>近 7 日经营趋势</h2>
+                  <span class="card-sub">与客户侧每日结算台账保持严格一致</span>
+                </div>
+                <div class="seg-group" id="trendToggle">
+                  <button class="seg-btn active" data-trend="sales">销售额（元）</button>
+                  <button class="seg-btn" data-trend="points">发放积分</button>
+                </div>
+              </div>
+              <div class="chart-area" id="trendChart"></div>
+            </article>
+
+            <!-- Live GPU Fleet Status -->
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <h2>算力集群状态</h2>
+                  <span class="card-sub">与客户「设备」页实时同步</span>
+                </div>
+                <button class="link-btn" data-goto="devices">全部设备 ›</button>
+              </div>
+              <div class="fleet-ring-box">
+                <div class="ring-visual">
+                  <svg viewBox="0 0 120 120">
+                    <circle cx="60" cy="60" r="48" fill="none" stroke="#edf2fa" stroke-width="12" />
+                    <circle cx="60" cy="60" r="48" fill="none" stroke="#14b8a6" stroke-width="12"
+                      stroke-dasharray="301.6" stroke-dashoffset="60.3" stroke-linecap="round"
+                      transform="rotate(-90 60 60)" />
+                  </svg>
+                  <div class="ring-center">
+                    <strong>80%</strong>
+                    <span>在线运行</span>
+                  </div>
+                </div>
+                <div class="fleet-stats">
+                  <div class="fs-item"><span><i class="dot teal"></i> 运行中</span><strong>4 台</strong></div>
+                  <div class="fs-item"><span><i class="dot gray"></i> 已离线</span><strong>1 台</strong></div>
+                  <div class="fs-item"><span><i class="dot blue"></i> 平均温度</span><strong id="dashAvgTemp">54.8°C</strong></div>
+                  <div class="fs-item"><span><i class="dot purple"></i> 平均负载</span><strong id="dashAvgLoad">83.5%</strong></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="dash-bot-grid">
+            <!-- Today's Actionable Tasks -->
+            <article class="card">
+              <div class="card-head">
+                <h2>今日待办处理</h2>
+                <span class="pill-soft blue">按紧急度排序</span>
+              </div>
+              <div class="todo-list" id="dashTodoList"></div>
+            </article>
+
+            <!-- Recent Withdrawals -->
+            <article class="card">
+              <div class="card-head">
+                <h2>最近提现 / 兑换申请</h2>
+                <button class="link-btn" data-goto="finance">进入财务队列 ›</button>
+              </div>
+              <div class="table-wrap" id="dashRecentOrders"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: 售机与订单合同 ==================== -->
+        <section class="view-section" id="view-sales">
+          <div class="view-head">
+            <div>
+              <h1>售机与订单合同</h1>
+              <p class="view-sub">整合原「线下售机 / 领码 / 库存」+ 全新「订单合约参数与 4 份 PDF 合同上传」，录入即同步至客户「设备详情」页</p>
+            </div>
+            <div class="subtabs" data-subtab-group="sales">
+              <button class="subtab active" data-subtab="orders">订单与 PDF 合同</button>
+              <button class="subtab" data-subtab="wizard">3 步登记售机发码</button>
+              <button class="subtab" data-subtab="inventory">设备库存入库</button>
+            </div>
+          </div>
+
+          <!-- Subtab 2A: Orders & PDF Contracts -->
+          <div class="subpanel active" id="sub-sales-orders">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>算力托管订单台账</h2>
+                  <span class="card-sub">每笔订单的硬件配置、18 期收益测算与 4 份 PDF 合同直连客户小程序</span>
+                </div>
+                <button class="btn-primary sm" id="openNewOrderBtn" type="button">+ 登记新售机订单</button>
+              </div>
+              <div class="table-wrap" id="ordersTableWrap"></div>
+            </div>
+          </div>
+
+          <!-- Subtab 2B: 3-Step Guided Sale & QR Wizard -->
+          <div class="subpanel" id="sub-sales-wizard">
+            <div class="wizard-layout">
+              <div class="card">
+                <div class="step-bar">
+                  <span class="step-chip active"><b>1</b> 核实买方与选机</span>
+                  <span class="step-line"></span>
+                  <span class="step-chip active"><b>2</b> 填写合约与收益参数</span>
+                  <span class="step-line"></span>
+                  <span class="step-chip active"><b>3</b> 成交并生成领取二维码</span>
+                </div>
+
+                <form id="saleWizardForm" class="form-stack">
+                  <div class="form-sec-title">第一步：买方核实与设备选择</div>
+                  <div class="form-grid-2">
+                    <div class="field">
+                      <label>客户注册手机号（自动兼容 +86）</label>
+                      <div class="inline-row">
+                        <input type="tel" id="wizPhone" value="13800138005" placeholder="输入11位手机号" />
+                        <button class="btn-soft-blue" id="wizLookupBtn" type="button">核实账号</button>
+                      </div>
+                      <small class="field-ok" id="wizBuyerResult">已核实：软江图灵体验账号（C00001005 · 手机已验证）</small>
+                    </div>
+                    <div class="field">
+                      <label>选择可售库存设备</label>
+                      <select id="wizDeviceSelect">
+                        <option value="RJTL-006">RJTL-006 · NVIDIA RTX 5090 涡轮（连云港移动机房）</option>
+                        <option value="RJTL-007">RJTL-007 · NVIDIA RTX 5090 涡轮（连云港移动机房）</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-sec-title">第二步：成交凭证与前端展示合约参数（同步至「设备详情」）</div>
+                  <div class="form-grid-3">
+                    <div class="field"><label>产品型号</label><input type="text" id="wizModel" value="NVIDIA RTX 5090涡轮" /></div>
+                    <div class="field"><label>采购数量（卡）</label><input type="number" id="wizQty" value="26" /></div>
+                    <div class="field"><label>合约周期（期）</label><input type="number" id="wizPeriods" value="18" /></div>
+                    <div class="field"><label>实际成交合计（元）</label><input type="number" id="wizAmount" value="874120" /></div>
+                    <div class="field"><label>预计每月收益（元）</label><input type="number" step="0.01" id="wizMonthly" value="29759.16" /></div>
+                    <div class="field"><label>18期预计总收益（元）</label><input type="number" id="wizTotalRev" value="535665" /></div>
+                    <div class="field"><label>期满回收金额（元）</label><input type="number" id="wizBuyback" value="609700" /></div>
+                    <div class="field"><label>折旧率显示</label><input type="text" id="wizDepr" value="7折" /></div>
+                    <div class="field"><label>线下付款凭证编号</label><input type="text" id="wizPayRef" value="BANK-20261207-9921" /></div>
+                  </div>
+
+                  <label class="check-line">
+                    <input type="checkbox" id="wizVerified" checked />
+                    <span>已核实线下对公/银行付款回单及指定买方身份（防误分配）</span>
+                  </label>
+
+                  <div class="form-actions">
+                    <button class="btn-primary" type="submit">确认成交并生成客户领取二维码</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Live QR Preview Card -->
+              <aside class="card qr-side-card">
+                <div class="qr-badge">客户端扫码即绑定</div>
+                <h3>专属设备领取二维码</h3>
+                <p class="qr-meta" id="qrOrderMeta">销售单号：20260810163011083 · RJTL-001</p>
+                <div class="qr-frame" id="qrVisualBox">
+                  <svg viewBox="0 0 120 120" class="qr-svg" aria-label="领取二维码">
+                    <rect width="120" height="120" fill="#fff"/>
+                    <rect x="10" y="10" width="30" height="30" rx="4" fill="none" stroke="#111827" stroke-width="6"/>
+                    <rect x="19" y="19" width="12" height="12" rx="2" fill="#2575fc"/>
+                    <rect x="80" y="10" width="30" height="30" rx="4" fill="none" stroke="#111827" stroke-width="6"/>
+                    <rect x="89" y="19" width="12" height="12" rx="2" fill="#2575fc"/>
+                    <rect x="10" y="80" width="30" height="30" rx="4" fill="none" stroke="#111827" stroke-width="6"/>
+                    <rect x="19" y="89" width="12" height="12" rx="2" fill="#111827"/>
+                    <path d="M50 12h8v8h-8zm14 0h8v14h-8zm-14 14h10v8h-10zm18 14h8v8h-8zm-24 8h14v8H44zm22 0h10v10H66zm16 0h12v8H82zm16 4h10v12H98zM12 50h10v10H12zm16 4h12v8H28zm20 10h12v12H48zm18 6h10v10H66zm14-4h12v12H80zm-32 22h10v18H48zm16 4h14v10H64zm20-4h12v10H84zm14 8h10v12H98zm-14 8h10v8H84z" fill="#111827"/>
+                  </svg>
+                </div>
+                <div class="qr-expiry">北京时间有效期至：2026-12-08 17:30:00</div>
+                <div class="qr-code-text">领取口令：<strong id="qrClaimToken">CLAIM-RJTL-8083A9</strong></div>
+                <div class="qr-btn-row">
+                  <button class="btn-soft-blue" id="copyQrBtn" type="button">复制领取口令</button>
+                  <button class="btn-primary" id="saveQrBtn" type="button">保存二维码发微信</button>
+                </div>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Subtab 2C: Device Inventory & Registration -->
+          <div class="subpanel" id="sub-sales-inventory">
+            <div class="inv-grid">
+              <article class="card">
+                <div class="card-head">
+                  <h2>设备库存列表</h2>
+                  <select id="invStateFilter" class="select-sm">
+                    <option value="all">全部状态</option>
+                    <option value="available">可售库存</option>
+                    <option value="sold_pending_claim">已售待领取</option>
+                    <option value="bound">已绑定运行</option>
+                  </select>
+                </div>
+                <div class="table-wrap" id="inventoryTableWrap"></div>
+              </article>
+
+              <article class="card">
+                <div class="card-head"><h2>登记新设备入库</h2></div>
+                <form id="registerDevForm" class="form-stack">
+                  <div class="field"><label>设备编号（客户端可见）</label><input type="text" id="regCode" placeholder="如 RJTL-008" required /></div>
+                  <div class="field"><label>显卡硬件序列号（SN）</label><input type="text" id="regSn" placeholder="如 SN882019384721" required /></div>
+                  <div class="field"><label>设备型号</label><input type="text" id="regModel" value="NVIDIA RTX 5090涡轮" required /></div>
+                  <div class="field"><label>部署机房区域</label><input type="text" id="regRegion" value="连云港***移动" required /></div>
+                  <button class="btn-primary" type="submit">登记至可售库存</button>
+                </form>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: 设备监控与运维 ==================== -->
+        <section class="view-section" id="view-devices">
+          <div class="view-head">
+            <div>
+              <h1>设备实时监控与运维</h1>
+              <p class="view-sub">与客户端「设备 / 商品信息」共享同一实时 GPU 遥测流，支持远程诊断、重启/升级代理、在线区间核对与平台采集故障补录</p>
+            </div>
+            <div class="subtabs" data-subtab-group="devices">
+              <button class="subtab active" data-subtab="monitor">GPU 实时监控看板</button>
+              <button class="subtab" data-subtab="incidents">平台采集故障窗口</button>
+            </div>
+          </div>
+
+          <div class="subpanel active" id="sub-devices-monitor">
+            <div class="filter-bar card">
+              <div class="filter-left">
+                <span class="chip-stat blue">设备总数 <b id="opsTot">5</b> 台</span>
+                <span class="chip-stat teal">运行中 <b id="opsOn">4</b> 台</span>
+                <span class="chip-stat gray">已离线 <b id="opsOff">1</b> 台</span>
+              </div>
+              <div class="filter-right">
+                <select id="opsFilterState" class="select-sm">
+                  <option value="all">全部设备</option>
+                  <option value="online">仅看在线</option>
+                  <option value="offline">仅看离线</option>
+                </select>
+                <div class="seg-group" id="opsViewToggle">
+                  <button class="seg-btn active" data-mode="cards">监控卡片</button>
+                  <button class="seg-btn" data-mode="table">运维表格</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="opsMonitorHost"></div>
+          </div>
+
+          <div class="subpanel" id="sub-devices-incidents">
+            <div class="inv-grid">
+              <article class="card">
+                <div class="card-head">
+                  <h2>平台采集故障记录</h2>
+                  <span class="pill-soft amber">保障断网期间客户不丢积分</span>
+                </div>
+                <div class="table-wrap" id="incidentTableWrap"></div>
+              </article>
+              <article class="card">
+                <div class="card-head"><h2>登记采集故障窗口</h2></div>
+                <form id="incidentForm" class="form-stack">
+                  <div class="field"><label>受影响设备编号</label><input type="text" id="incDev" value="RJTL-005" required /></div>
+                  <div class="field"><label>故障起点（北京时间）</label><input type="datetime-local" id="incStart" value="2026-12-07T10:00" required /></div>
+                  <div class="field"><label>故障终点（北京时间）</label><input type="datetime-local" id="incEnd" value="2026-12-07T12:30" required /></div>
+                  <div class="field"><label>故障原因说明</label><textarea id="incReason" rows="2" placeholder="如：机房上联光缆割接导致心跳上报中断"></textarea></div>
+                  <div class="field"><label>机房/工单证据引用</label><input type="text" id="incRef" placeholder="如：IDC-TICKET-20261207-04" required /></div>
+                  <button class="btn-primary" type="submit">登记故障窗口</button>
+                </form>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: 财务审核与打款 ==================== -->
+        <section class="view-section" id="view-finance">
+          <div class="view-head">
+            <div>
+              <h1>财务审核与打款</h1>
+              <p class="view-sub">对应客户端「收益 → 提现」与「我的 → 收款账户」，保留全链路收款脱敏查验、领取核对、回单留痕与驳回公开补正说明</p>
+            </div>
+            <div class="subtabs" data-subtab-group="finance">
+              <button class="subtab active" data-subtab="redemptions">提现 / 兑换打款队列</button>
+              <button class="subtab" data-subtab="payouts">收款资料核验队列</button>
+            </div>
+          </div>
+
+          <div class="subpanel active" id="sub-finance-redemptions">
+            <div class="card">
+              <div class="card-head">
+                <div class="seg-group" id="finStatusFilter">
+                  <button class="seg-btn active" data-st="all">全部</button>
+                  <button class="seg-btn" data-st="frozen">待审核</button>
+                  <button class="seg-btn" data-st="awaiting_payment">待打款</button>
+                  <button class="seg-btn" data-st="reconciling">付款待确认</button>
+                  <button class="seg-btn" data-st="paid">已完成</button>
+                  <button class="seg-btn" data-st="rejected">已驳回</button>
+                </div>
+                <span class="card-sub">汇率口径：100 积分 ＝ ¥1.00</span>
+              </div>
+              <div class="table-wrap" id="financeRedemptionsTable"></div>
+            </div>
+          </div>
+
+          <div class="subpanel" id="sub-finance-payouts">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>客户收款账户审核</h2>
+                  <span class="card-sub">敏感银行卡号与姓名默认脱敏，展开查看完整资料将自动记入审计日志</span>
+                </div>
+                <span class="pill-soft amber">1 份待核验</span>
+              </div>
+              <div class="table-wrap" id="financePayoutsTable"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: 客户档案与晋升 ==================== -->
+        <section class="view-section" id="view-customers">
+          <div class="view-head">
+            <div>
+              <h1>客户档案与团队晋升</h1>
+              <p class="view-sub">一屏查看客户身份、基础/领导双账本、名下订单与绑定设备，支持快捷发消息与区/市代晋升人工审核</p>
+            </div>
+            <div class="subtabs" data-subtab-group="customers">
+              <button class="subtab active" data-subtab="directory">客户档案全景</button>
+              <button class="subtab" data-subtab="promotions">晋升候选与审核</button>
+            </div>
+          </div>
+
+          <div class="subpanel active" id="sub-customers-directory">
+            <div class="cust-split">
+              <article class="card cust-list-card">
+                <div class="card-head"><h2>客户列表</h2><span class="card-sub">点击切换档案</span></div>
+                <div id="customerDirectoryList"></div>
+              </article>
+
+              <article class="card cust-detail-card" id="customerDetailPane"></article>
+            </div>
+          </div>
+
+          <div class="subpanel" id="sub-customers-promotions">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>推荐业绩与代理晋升审核</h2>
+                  <span class="card-sub">支持审批区代理 / 市代理晋升资格，驳回时可填写申请人可见的公开补正说明</span>
+                </div>
+              </div>
+              <div class="table-wrap" id="promotionsTableWrap"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: 规则 · 权益 · 报表审计 ==================== -->
+        <section class="view-section" id="view-governance">
+          <div class="view-head">
+            <div>
+              <h1>规则策略 · 权益调整 · 报表与审计</h1>
+              <p class="view-sub">将原有全部低频核心管理功能按场景收纳，不干扰日常业务操作，同时确保 100% 原后端能力完整保留</p>
+            </div>
+            <div class="subtabs" data-subtab-group="governance">
+              <button class="subtab active" data-subtab="rules">分润规则与逐人试算</button>
+              <button class="subtab" data-subtab="entitlements">既有权益与待配置奖励</button>
+              <button class="subtab" data-subtab="messages">站内消息推送</button>
+              <button class="subtab" data-subtab="audit">业务报表与操作审计</button>
+            </div>
+          </div>
+
+          <!-- 6A: Rules & Simulation -->
+          <div class="subpanel active" id="sub-governance-rules">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>当前生效规则版本：v2026.10.01</h2>
+                  <span class="card-sub">支持静/动态倍率、直推、区代、市代、最低提现额配置与定时发布前逐人试算（含区市平级草稿）</span>
+                </div>
+                <span class="pill-soft teal">100 积分 ＝ 1 元</span>
+              </div>
+
+              <div class="rule-cards-4">
+                <div class="rule-box">
+                  <div class="rb-head"><strong>设备静态收益</strong><span class="pill-soft teal">已启用</span></div>
+                  <div class="field"><label>静态倍率</label><input type="text" id="rStaticMul" value="1.60" /></div>
+                  <div class="field"><label>发放期限（天）</label><input type="number" id="rStaticDays" value="540" /></div>
+                </div>
+                <div class="rule-box">
+                  <div class="rb-head"><strong>直推销售奖励</strong><span class="pill-soft teal">已启用</span></div>
+                  <div class="field"><label>直推奖率（%）</label><input type="text" id="rDirectRate" value="8.0" /></div>
+                  <div class="field"><label>释放期限（天）</label><input type="number" id="rDirectDays" value="180" /></div>
+                </div>
+                <div class="rule-box">
+                  <div class="rb-head"><strong>区代理领导奖励</strong><span class="pill-soft teal">已启用</span></div>
+                  <div class="field"><label>区代奖率（%）</label><input type="text" id="rDistRate" value="4.0" /></div>
+                  <div class="field"><label>释放期限（天）</label><input type="number" id="rDistDays" value="180" /></div>
+                </div>
+                <div class="rule-box">
+                  <div class="rb-head"><strong>市代理 & 兑换门槛</strong><span class="pill-soft blue">配置中</span></div>
+                  <div class="field"><label>市代奖率（%）</label><input type="text" id="rCityRate" value="6.0" /></div>
+                  <div class="field"><label>最低提现/兑换额（元）</label><input type="number" id="rMinWithdraw" value="100" /></div>
+                </div>
+              </div>
+
+              <div class="sim-bar">
+                <div class="field"><label>试算成交价（元）</label><input type="number" id="simPrice" value="874120" /></div>
+                <div class="field"><label>计划生效时间（北京时间）</label><input type="datetime-local" value="2026-12-10T00:00" /></div>
+                <button class="btn-soft-blue" id="runRuleSimBtn" type="button">运行逐人试算</button>
+                <button class="btn-primary" id="publishRuleBtn" type="button">确认定时发布</button>
+              </div>
+              <div class="sim-output" id="ruleSimOutput">
+                试算预览：按成交价 <b>¥874,120</b>，预计产生设备静态总额 <b>¥1,398,592</b>（540 天日结）、直推奖励 <b>¥69,929.60</b>、区代领导奖励 <b>¥34,964.80</b>。区/市平级草稿仅作试算参考，不参与自动入账。
+              </div>
+            </div>
+          </div>
+
+          <!-- 6B: Entitlements & Pending Rewards -->
+          <div class="subpanel" id="sub-governance-entitlements">
+            <div class="dash-bot-grid">
+              <article class="card">
+                <div class="card-head">
+                  <h2>既有权益单独调整</h2>
+                  <span class="pill-soft blue">需试算未来影响后单独批准</span>
+                </div>
+                <div class="table-wrap" id="entitlementsTable"></div>
+              </article>
+              <article class="card">
+                <div class="card-head">
+                  <h2>成交待配置奖励补批</h2>
+                  <span class="pill-soft amber">1 单待核对</span>
+                </div>
+                <div class="table-wrap" id="pendingRewardsTable"></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- 6C: In-App Messages -->
+          <div class="subpanel" id="sub-governance-messages">
+            <div class="card" style="max-width:680px">
+              <div class="card-head">
+                <div>
+                  <h2>向客户发送站内消息</h2>
+                  <span class="card-sub">支持区分「基础消息（小程序与网页均可见）」与「领导消息（仅网页端可见）」</span>
+                </div>
+              </div>
+              <form id="adminMsgForm" class="form-stack">
+                <div class="form-grid-2">
+                  <div class="field"><label>目标客户 ID / 手机号</label><input type="text" id="msgUid" value="C00001005" required /></div>
+                  <div class="field"><label>消息分类</label><select id="msgCat"><option value="earnings">收益通知</option><option value="device">设备运维</option><option value="system">系统公告</option></select></div>
+                </div>
+                <div class="field">
+                  <label>可见范围（合规分流）</label>
+                  <select id="msgClass">
+                    <option value="base">基础消息（微信小程序与 H5 网页均可见）</option>
+                    <option value="leadership">领导消息（仅 H5 网页端可见）</option>
+                  </select>
+                </div>
+                <div class="field"><label>消息标题</label><input type="text" id="msgTitle" placeholder="如：您的算力服务器 #1 已完成今日结算" required /></div>
+                <div class="field"><label>消息正文</label><textarea id="msgBody" rows="4" placeholder="请输入要展示给客户的详细内容..." required></textarea></div>
+                <button class="btn-primary" type="submit">确认发送站内消息</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- 6D: Reports & Audit Log -->
+          <div class="subpanel" id="sub-governance-audit">
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-head">
+                <h2>业务报表查询与 CSV 导出</h2>
+                <div class="inline-row">
+                  <select id="reportKindSelect" class="select-sm">
+                    <option value="daily">积分日报</option>
+                    <option value="sales">销售报表</option>
+                    <option value="rewards">销售与领导奖励</option>
+                    <option value="redemptions">提现 / 兑换记录</option>
+                  </select>
+                  <input type="date" value="2026-12-01" class="input-sm" />
+                  <input type="date" value="2026-12-07" class="input-sm" />
+                  <button class="btn-soft-blue sm" id="exportCsvBtn" type="button">导出 CSV</button>
+                </div>
+              </div>
+              <div class="table-wrap" id="reportTableWrap"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2>操作审计日志（不可篡改留痕）</h2>
+                <span class="card-sub">覆盖敏感收款资料查阅、打款登记、规则发布、合同上传与远程命令下发</span>
+              </div>
+              <div class="table-wrap" id="auditLogTable"></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER DRAWER (PDF Contracts / Device Ops / Finance Review) ==================== -->
+  <div class="drawer-mask" id="drawerMask">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3 id="drawerTitle">详情操作</h3>
+          <p id="drawerSub"></p>
+        </div>
+        <button class="drawer-close" id="drawerClose" type="button">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="./admin-design.js"></script>
+</body>
+</html>
